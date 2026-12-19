@@ -1,4 +1,4 @@
-/* Slide 12 — pick a group slot and a campus; see "my week". */
+/* Registration — pick a group slot and a campus; see "my week". */
 (function () {
   "use strict";
   var D = window.Deck, $ = D.$, $$ = D.$$;

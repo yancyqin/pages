@@ -112,7 +112,7 @@
     var s = $("#ch-stars");
     s.classList.add("pop");
     setTimeout(function () { s.classList.remove("pop"); }, 300);
-    Deck.toast("⭐ 发现彩蛋：" + label);
+    Deck.toast("发现彩蛋：" + label);
   };
 
   /* ---------- tabs (inside a panel) ---------- */

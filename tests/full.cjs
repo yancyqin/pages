@@ -1,5 +1,5 @@
 // The whole deck in headless Chrome over file:// (the way it is really opened), driven with the real mouse and keyboard:
-// the four playable cards on slide 5, a dot on slide 10, the slider and PRESS START on slide 13, the last slide, then → through everything.
+// the four playable cards on slide 5, a dot on slide 10, the slider and PRESS START on slide 12, Q&A and enrollment, then → through everything.
 // Takes about two minutes. The lucasacademy.org card needs the network; when it is unreachable that one check is a WARN, not a failure.
 //
 //   node tests/full.cjs
@@ -96,42 +96,44 @@ const { OUT, SWEEP, openChrome, pos, state, frames, sweep, checks } = require('.
   for (let k = 0; k < 6; k++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(500); }
   c.ok('slide 10: five focus steps, then slide 11', (await pos(page)) === '11.1');
 
-  // ---- slide 13: slider, then PRESS START twice
-  await page.evaluate(() => Deck.go(12, 0));
+  // ---- slide 12: slider, then PRESS START twice
+  await page.evaluate(() => Deck.go(11, 0));
   await page.waitForTimeout(1500);
   const auto = await state(page, 'start');
-  c.ok('slide 13: the flower blooms by itself', auto.auto === true && auto.m > 0.05, auto);
+  c.ok('slide 12: the flower blooms by itself', auto.auto === true && auto.m > 0.05, auto);
   const sl = await page.locator('#bloom-range').boundingBox();
   await page.mouse.click(sl.x + sl.width * 0.5, sl.y + sl.height / 2);
   await page.waitForTimeout(900);
   const dragged = await state(page, 'start');
-  c.ok('slide 13: the slider takes over', dragged.auto === false && Math.abs(dragged.m - 0.5) < 0.06, dragged);
+  c.ok('slide 12: the slider takes over', dragged.auto === false && Math.abs(dragged.m - 0.5) < 0.06, dragged);
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(700);
-  await page.screenshot({ path: path.join(OUT, 'full-s13-questions.png') });
+  await page.screenshot({ path: path.join(OUT, 'full-s12-questions.png') });
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(900);
   // the button pulses, so click it by position
   await clickCentre('#press-start');
   await page.waitForTimeout(1500);
   const started = await state(page, 'start');
-  c.ok('slide 13: PRESS START starts (stays on 13.3)', started.started === true && (await pos(page)) === '13.3', started);
+  c.ok('slide 12: PRESS START starts (stays on 12.3)', started.started === true && (await pos(page)) === '12.3', started);
   await clickCentre('#press-start');
   await page.waitForTimeout(2600);
-  c.ok('slide 13: the second press goes to the last slide', (await pos(page)) === '14.1');
+  c.ok('slide 12: the second press goes to the thank-you slide', (await pos(page)) === '13.1');
 
-  // ---- slide 14
+  // ---- slide 13
   await page.mouse.click(800, 380);
   await page.waitForTimeout(2200);
   const q = await state(page, 'thanks');
-  c.ok('slide 14: a click turns 谢谢 into ?', q.shape === 'q' && (await pos(page)) === '14.2', q);
+  c.ok('slide 13: a click turns 谢谢 into ?', q.shape === 'q' && (await pos(page)) === '13.2', q);
   for (let k = 0; k < 14; k++) { await page.mouse.click(800, 380); await page.waitForTimeout(2300); }
   const many = await state(page, 'thanks');
-  c.ok('slide 14: each answer adds a "!", capped at 12', many.marks === 12, many);
-  await page.screenshot({ path: path.join(OUT, 'full-s14.png') });
+  c.ok('slide 13: each answer adds a "!", capped at 12', many.marks === 12, many);
+  await page.screenshot({ path: path.join(OUT, 'full-s13.png') });
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(300);
-  c.ok('the last slide stays put on →', (await pos(page)) === '14.2');
+  c.ok('slide 14: enrollment follows Q&A', (await pos(page)) === '14.1' && await page.locator('[data-id="signup"]').isVisible());
+  await page.keyboard.press('ArrowRight');
+  c.ok('the last slide stays put on →', (await pos(page)) === '14.1');
 
   // ---- every slide and step
   const seq = await sweep(page);

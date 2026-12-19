@@ -55,7 +55,7 @@
     mode = "done";
     D.award("ski", "滑过全部旗门，认识了 Yancy");
     var c = $("#ski-cover");
-    c.innerHTML = '<p class="gc-title">🏁 滑完啦！</p><p class="gc-text">' + (falls ? "摔了 " + falls + " 次也没关系，滑雪第一课就是学会摔倒再站起来。" : "一次都没摔，厉害！") +
+    c.innerHTML = '<p class="gc-title">滑完啦！</p><p class="gc-text">' + (falls ? "摔了 " + falls + " 次也没关系，滑雪第一课就是学会摔倒再站起来。" : "一次都没摔，厉害！") +
       '<br>想看我们用 AI 一起做的真 3D 雪场吗？</p><div style="display:flex;gap:14px"><button type="button" class="btn-big" id="ski-go3d">去 3D 雪场 →</button><button type="button" class="btn-ghost" id="ski-again" style="color:#14213d">再滑一次</button></div>';
     c.hidden = false;
     $("#ski-go3d").onclick = function () { D.showTab($(".s2-right", root), "embed"); };
@@ -71,7 +71,7 @@
     if (mode !== "run") return;
     mode = "idle";
     var c = $("#ski-cover");
-    c.innerHTML = '<p class="gc-title">⏸ 暂停</p><p class="gc-text">已解锁 ' + got + ' / 5</p><button type="button" class="btn-big" id="ski-resume">继续滑</button>';
+    c.innerHTML = '<p class="gc-title">暂停</p><p class="gc-text">已解锁 ' + got + ' / 5</p><button type="button" class="btn-big" id="ski-resume">继续滑</button>';
     c.hidden = false;
     $("#ski-resume").onclick = function () { mode = "run"; c.hidden = true; };
   }
@@ -192,7 +192,7 @@
       for (var k = 0; k < 18; k++) { ctx.fillStyle = k % 2 ? "#fff" : "#14213d"; ctx.fillRect(L + k * (g.w / 18), y - 58, g.w / 18, 8); }
     }
     ctx.fillStyle = "#fff"; ctx.font = '800 20px "PingFang SC", sans-serif'; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(fin ? "🏁 终点" : (g.passed && g.hit ? "✓ " : "") + label, g.x, y - 75);
+    ctx.fillText(fin ? "终点" : (g.passed && g.hit ? "✓ " : "") + label, g.x, y - 75);
   }
   function drawSkier(x, y) {
     ctx.save(); ctx.translate(x, y); ctx.scale(1.45, 1.45);
@@ -213,7 +213,7 @@
 
   function hud() {
     var h = $("#ski-hud");
-    if (mode === "done") h.innerHTML = "🏁 <b>完成！</b>5 张故事卡都解锁了。上面的「3D 雪场」是五座真实雪山，外加一条星夜滑道。";
+    if (mode === "done") h.innerHTML = "<b>完成！</b>5 张故事卡都解锁了。上面的「3D 雪场」是五座真实雪山，外加一条星夜滑道。";
     else h.innerHTML = "已解锁 <b>" + got + " / 5</b>　·　速度 " + Math.round((sk.v || 0) / 8) + " km/h（示意）　·　摔倒 " + falls + " 次<br>" +
       '<span style="color:#5d6679">操作：← → 方向键，或把鼠标移到想去的方向 · Esc 暂停</span>';
   }

@@ -22,7 +22,7 @@
   </div>
   <div class="evo-screen" id="evo-screen">
     <div class="era era0">
-      <img class="evo-photo" src="assets/art/ink-brush-perkins.webp" alt="书法课上，一只手握着毛笔蘸墨，桌上的纸写着「水」字。" fetchpriority="high">
+      <img class="evo-photo" src="assets/art/papyrus-29822063.webp" alt="一叠边缘卷起的纸莎草画，纸上绘有一只戴项圈的猫、圣甲虫和象形文字。" fetchpriority="high">
     </div>
     <div class="era era1">
       <img class="evo-photo" src="assets/art/slide-show-nci-1940.webp" alt="1940 年，研究人员围坐在会议桌旁，幕布上正在放映的幻灯片倒映在桌面上。">
@@ -72,7 +72,7 @@
     <div class="meter"><p class="m-label">观众能参与吗？</p><p class="m-play" id="m-play"></p></div>
     <p class="m-tool" id="m-tool"></p>
     <p class="m-foot">时间为大致示意</p>
-    <p class="evo-credit credit-ink"><a href="https://commons.wikimedia.org/wiki/File:Japanese_calligraphy_in_action_01.jpg" target="_blank" rel="noopener">Douglas Perkins</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+    <p class="evo-credit credit-ink"><a href="https://images.pexels.com/photos/29822063/pexels-photo-29822063.jpeg" target="_blank" rel="noopener">Pexels · 29822063</a></p>
     <p class="evo-credit credit-show"><a href="https://commons.wikimedia.org/wiki/File:Nci%27s_first_scientific_staff.jpg" target="_blank" rel="noopener">National Cancer Institute</a></p>
   </aside>
   <ol class="evo-line" id="evo-line">
@@ -116,7 +116,7 @@
     <div class="tab-body" data-body="game">
       <canvas id="ski-canvas" width="920" height="620"></canvas>
       <div class="game-cover" id="ski-cover">
-        <p class="gc-title">⛷ 滑雪认识 Yancy</p>
+        <p class="gc-title">滑雪认识 Yancy</p>
         <p class="gc-text">← → 方向键，或用鼠标左右带方向<br>滑过旗门就解锁一张故事卡，小心树！</p>
         <button type="button" class="btn-big" id="ski-start">开始滑雪</button>
       </div>
@@ -148,7 +148,7 @@
   </div>
   <div class="s3-right panel panel-dark">
     <div class="bot-top">
-      <p class="bot-title">🦾 机械臂实验台</p>
+      <p class="bot-title">机械臂实验台</p>
       <p class="bot-read" id="bot-read">θ₁ 0° · θ₂ 0° · θ₃ 0°</p>
       <button type="button" class="btn-ghost" id="bot-auto">▶ 自动演示</button>
       <button type="button" class="btn-ghost" id="bot-reset">重来</button>
@@ -343,7 +343,78 @@
   <p class="loot-after">之后还可以：公益项目投稿 · 打磨成个人项目 · 科技展评与竞赛</p>
 </section>
 
-<!-- ============ 12 · 报名 ============ -->
+<!-- ============ 12 · 学习的开始 ============ -->
+<section class="slide s13 dark" data-id="start" data-title="学习的开始" aria-hidden="true">
+  <canvas id="end-canvas" width="1600" height="900"></canvas>
+  <canvas id="end-fx" width="1600" height="900"></canvas>
+  <div class="end-step es0">
+    <p class="bloom-line b2" id="bloom-b2">还能带走什么？</p>
+    <div class="bloom-ctl"><span>线框</span><input type="range" id="bloom-range" min="0" max="1000" value="0" aria-label="漂亮程度"><span>绽放</span></div>
+  </div>
+  <div class="end-step es1">
+    <h2 class="question-heading">带走问题，带走思考。</h2>
+    <div class="two-q">
+      <section class="q-card game-question">
+        <h3 class="q-title">游戏不靠 Pay to win，<br><strong>靠什么好玩？</strong></h3>
+        <div class="q-flight" aria-hidden="true">
+          <svg viewBox="0 0 600 152" fill="none">
+            <path d="M25 124C122 120 160 30 282 69S447 143 576 20" stroke="#97dfff" stroke-opacity=".48" stroke-width="2" stroke-dasharray="5 9" stroke-linecap="round"/>
+            <path id="q-trail" pathLength="100" d="M25 124C122 120 160 30 282 69S447 143 576 20" stroke="#9cefff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <i></i><i></i><i></i>
+          <span class="q-ship"></span>
+        </div>
+        <div class="p2w">
+          <div class="p2w-row"><span>胜利</span><div class="p2w-bar"><i id="p2w-win"></i></div></div>
+          <div class="p2w-row"><span>乐趣</span><div class="p2w-bar fun"><i id="p2w-fun"></i></div></div>
+          <div class="p2w-btns"><button type="button" id="p2w-pay">充值，直接赢</button><button type="button" id="p2w-think">想一步好棋</button></div>
+          <p class="p2w-msg" id="p2w-msg" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="q-card art-question">
+        <h3 class="q-title">画和视频除了美，<br><strong>我想说什么？</strong></h3>
+        <svg class="q-ribbon" viewBox="0 0 210 100" fill="none" aria-hidden="true">
+          <path pathLength="1" d="M105 50C73 30 49 7 27 14C6 20 9 43 32 51C11 52 6 81 31 88C52 94 80 65 105 50S160 5 182 13C203 21 198 46 179 48C202 53 199 83 180 87C159 93 132 68 105 50Z"/>
+        </svg>
+        <div class="art-stack">
+          <figure><img src="assets/lucas-sketch-crop.jpg" alt="Lucas 的草稿里，爱心连成了无限符号，人张开双臂"><figcaption>草稿</figcaption></figure>
+          <svg class="art-arrow" viewBox="0 0 70 44" fill="none" aria-hidden="true"><path d="M4 28Q31 5 62 20M49 6L64 20 45 30"/></svg>
+          <figure><img src="assets/lucas-final-crop.jpg" alt="准备稿中保留着相同的爱心和姿势"><figcaption>准备稿</figcaption></figure>
+        </div>
+        <div class="art-say">
+          <p>AI 给的是选项，拿主意的是人。</p>
+          <span>爱心和张开的双臂，Lucas 的草稿里就有了。</span>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="end-step es2">
+    <div class="bloom-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="closing-copy">
+      <p class="end-principle">AI 加快执行。<br><strong>目的、判断和意义，<br>在人手里。</strong></p>
+      <div class="go-box" id="go-box">
+        <p class="go-over">课程结束</p>
+        <button type="button" class="press-start" id="press-start">
+          <span class="before-start"><b>PRESS START</b>开始学习</span>
+          <span class="after-start">学习开始了</span>
+          <svg aria-hidden="true" width="34" height="27" viewBox="0 0 34 27"><path d="M2 13.5h28M19 2l12 11.5L19 25"/></svg>
+        </button>
+      </div>
+      <p class="end-stars" id="end-stars" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 · 谢谢 · Q&A ============ -->
+<section class="slide s14 dark" data-id="thanks" data-title="谢谢 · Q&amp;A" aria-hidden="true">
+  <canvas id="qa-canvas" width="1600" height="900"></canvas>
+  <p class="qa-sub" id="qa-sub">THANK YOU</p>
+  <p class="qa-marks" id="qa-marks" aria-hidden="true"></p>
+  <p class="qa-hint" id="qa-hint">有问题？点一下</p>
+  <p class="end-brand qa-brand">Triple-I Education × Lucas Academy　·　中文 (626) 787-6111　·　English (626) 347-9478</p>
+</section>
+
+<!-- ============ 14 · 报名 ============ -->
 <section class="slide s12" data-id="signup" data-title="春季首期课程" aria-hidden="true">
   <div class="s12-left">
     <p class="kicker">报名咨询</p>
@@ -375,57 +446,6 @@
   </div>
 </section>
 
-<!-- ============ 学习的开始 ============ -->
-<section class="slide s13 dark" data-id="start" data-title="学习的开始" aria-hidden="true">
-  <canvas id="end-canvas" width="1600" height="900"></canvas>
-  <canvas id="end-fx" width="1600" height="900"></canvas>
-  <div class="end-step es0">
-    <p class="bloom-line b2" id="bloom-b2">项目的背后是什么？</p>
-    <div class="bloom-ctl"><span>线框</span><input type="range" id="bloom-range" min="0" max="1000" value="0" aria-label="漂亮程度"><span>绽放</span></div>
-  </div>
-  <div class="end-step es1">
-    <div class="two-q">
-      <div class="q-card">
-        <p class="q-title">🎮 游戏不靠 Pay to win，<br>靠什么好玩？</p>
-        <div class="p2w">
-          <div class="p2w-row"><span>胜利</span><div class="p2w-bar"><i id="p2w-win"></i></div></div>
-          <div class="p2w-row"><span>乐趣</span><div class="p2w-bar fun"><i id="p2w-fun"></i></div></div>
-          <div class="p2w-btns"><button type="button" id="p2w-pay">💰 充值，直接赢</button><button type="button" id="p2w-think">🧠 想一步好棋</button></div>
-          <p class="p2w-msg" id="p2w-msg"></p>
-        </div>
-      </div>
-      <div class="q-card">
-        <p class="q-title">🎨 画和视频除了美，<br>我想说什么？</p>
-        <div class="art-row">
-          <div class="art-stack">
-            <figure><img src="assets/lucas-sketch-crop.jpg" alt="Lucas 的草稿：∞ 爱心和张开双臂的人"><figcaption>草稿</figcaption></figure>
-            <span class="art-arrow">↓</span>
-            <figure><img src="assets/lucas-final-crop.jpg" alt="准备稿里的同一个设计"><figcaption>准备稿</figcaption></figure>
-          </div>
-          <div class="art-say"><p>AI 给的是选项，<br>拿主意的是人。</p><span>∞ 爱心和张开的双臂，<br>Lucas 的草稿里就有了。</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="end-step es2">
-    <p class="end-principle">AI 加快执行。<br>目的、判断和意义，在人手里。</p>
-    <div class="go-box" id="go-box">
-      <p class="go-over">课程结束</p>
-      <button type="button" class="press-start" id="press-start">▶ PRESS START · 开始学习</button>
-    </div>
-    <p class="end-stars" id="end-stars"></p>
-  </div>
-</section>
-
-<!-- ============ 谢谢 · Q&A ============ -->
-<section class="slide s14 dark" data-id="thanks" data-title="谢谢 · Q&amp;A" aria-hidden="true">
-  <canvas id="qa-canvas" width="1600" height="900"></canvas>
-  <p class="qa-sub" id="qa-sub">THANK YOU</p>
-  <p class="qa-marks" id="qa-marks" aria-hidden="true"></p>
-  <p class="qa-hint" id="qa-hint">有问题？点一下</p>
-  <p class="end-brand qa-brand">Triple-I Education × Lucas Academy　·　中文 (626) 787-6111　·　English (626) 347-9478</p>
-</section>
-
 </div>
 </div>
 
@@ -434,13 +454,13 @@
   <span class="ch-brand">Triple-I Education <i>×</i> Lucas Academy</span>
   <button type="button" id="ch-contents" class="ch-btn">目录</button>
   <div class="ch-mid">
-    <button type="button" id="ch-prev" class="ch-arrow" aria-label="上一步">◀</button>
+    <button type="button" id="ch-prev" class="ch-arrow" aria-label="上一步"></button>
     <span id="ch-count">1 / 14</span>
     <span id="ch-title"></span>
-    <button type="button" id="ch-next" class="ch-arrow" aria-label="下一步">▶</button>
+    <button type="button" id="ch-next" class="ch-arrow" aria-label="下一步"></button>
   </div>
   <div class="ch-dots" id="ch-dots"></div>
-  <span class="ch-stars" id="ch-stars" title="这次介绍里发现的互动彩蛋">⭐ <b id="star-count">0</b></span>
+  <span class="ch-stars" id="ch-stars" title="这次介绍里发现的互动彩蛋"><b id="star-count">0</b></span>
   <button type="button" id="ch-fs" class="ch-btn">全屏</button>
 </nav>
 <p class="ch-rotate">横屏观看，画面更大</p>

@@ -1,4 +1,4 @@
-/* Last slide — 谢谢 · Q&A, with almost no words.
+/* Q&A before enrollment — 谢谢 · Q&A, with almost no words.
    One cloud of light dots spells 谢谢. Click (or →) and it turns into a big "?". Every click after that is one
    question answered: the "?" becomes a "!" for a moment and a small "!" is added to the row underneath.
    The dots shy away from the pointer. Everything is fixed-size (same dots, same buffers) so it can sit on

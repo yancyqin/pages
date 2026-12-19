@@ -1,4 +1,4 @@
-/* Slide 1 — how slides evolved: brushwork → projected slides → PowerPoint → templates → AI interactive page. */
+/* Slide 1 — how slides evolved: papyrus art → projected slides → PowerPoint → templates → AI interactive page. */
 (function () {
   "use strict";
   var D = window.Deck, $ = D.$, $$ = D.$$;

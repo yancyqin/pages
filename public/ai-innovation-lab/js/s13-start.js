@@ -1,8 +1,8 @@
 /* Closing slide. The words are the owner's and live in index.html (#bloom-b2 fades in near the end of the bloom).
    One 3D flower carries the idea that products keep getting prettier: it starts as a grey wireframe bud and, as the
    slider moves (or by itself), gets "made prettier" the way a product does: wireframe → clay model → colour → light.
-   Step 2 asks what is behind it: the flower steps aside for the two questions and comes back as a bud.
-   Step 3: PRESS START makes the bud bloom; pressing again goes to the last slide. */
+   Step 2 explores the questions we take away: the flower steps aside for the two questions and comes back as a bud.
+   Step 3: PRESS START makes the bud bloom; pressing again goes to Q&A. */
 (function () {
   "use strict";
   var D = window.Deck, $ = D.$, $$ = D.$$;
@@ -164,29 +164,70 @@
     ready = true;
   }
 
-  /* ---- confetti, on a 2D layer above the flower ---- */
+  // The ship and collectibles share the same curve as the visible dotted line.
+  var track, trackLength, ship, tokens, progress = 10;
+  var stops = [23, 52, 80];
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function positionAt(el, percent, pointForward) {
+    var distance = trackLength * percent / 100;
+    var p = track.getPointAtLength(distance);
+    var turn = 0;
+    if (pointForward) {
+      var a = track.getPointAtLength(Math.max(0, distance - 2));
+      var b = track.getPointAtLength(Math.min(trackLength, distance + 2));
+      turn = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2;
+    }
+    el.style.transform = "translate(" + p.x + "px," + p.y + "px) translate(-50%, -50%) rotate(" + turn + "rad)";
+  }
+  function updateFlight(dt) {
+    if (!trackLength) {
+      trackLength = track.getTotalLength();
+      if (!trackLength) return;
+      tokens.forEach(function (el, i) { positionAt(el, stops[i]); });
+    }
+    progress += (win - progress) * (1 - Math.exp(-dt * (paid ? 12 : 6)));
+    if (Math.abs(progress - win) < .03 || reducedMotion.matches) progress = win;
+    positionAt(ship, progress, true);
+    track.style.strokeDashoffset = 100 - progress;
+    tokens.forEach(function (el, i) { el.classList.toggle("taken", progress >= stops[i]); });
+  }
+
+  // Gold and rose light radiate from the flower as it opens.
   function burst() {
-    var cols = ["#ff4d6d", "#ffb703", "#8ecae6", "#a78bfa", "#34d399", "#fff"];
+    if (reducedMotion.matches) return;
+    var colors = ["#ff8895", "#ffcf89", "#fff4bf", "#e795f6"];
     bits = [];
-    for (var i = 0; i < 240; i++) {
-      var a = Math.random() * Math.PI * 2, s = 300 + Math.random() * 700;
-      bits.push({ x: 800, y: 560, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 300, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12, c: cols[i % cols.length], life: 3 + Math.random() * 1.5 });
+    for (var i = 0; i < 180; i++) {
+      var a = Math.random() * Math.PI * 2, speed = 110 + Math.random() * 510;
+      bits.push({ x: 400, y: 370, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
+        size: 0.8 + Math.random() * 2.2, color: colors[i % colors.length], life: 1 + Math.random() * 1.5 });
     }
   }
   function drawFx(dt) {
-    if (!fx) return;
+    if (!fx || !bits.length) return;
     fx.clearRect(0, 0, 1600, 900);
-    if (!bits.length) return;
-    bits = bits.filter(function (b) { return (b.life -= dt) > 0; });
-    bits.forEach(function (b) {
-      b.vy += 900 * dt; b.vx *= Math.pow(0.6, dt);
-      b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt;
-      fx.save(); fx.translate(b.x, b.y); fx.rotate(b.r);
+    fx.save();
+    fx.globalCompositeOperation = "lighter";
+    bits = bits.filter(function (b) {
+      b.life -= dt;
+      if (b.life <= 0) return false;
+      b.vx *= Math.exp(-1.25 * dt);
+      b.vy = b.vy * Math.exp(-1.25 * dt) + 58 * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt;
       fx.globalAlpha = Math.min(1, b.life);
-      fx.fillStyle = b.c; fx.fillRect(-6, -3, 12, 6);
-      fx.restore();
+      fx.strokeStyle = b.color;
+      fx.lineWidth = b.size;
+      fx.lineCap = "round";
+      fx.beginPath();
+      fx.moveTo(b.x, b.y);
+      fx.lineTo(b.x - .04 * b.vx, b.y - .04 * b.vy);
+      fx.stroke();
+      return true;
     });
-    fx.globalAlpha = 1;
+    fx.restore();
+  }
+  function countAwards() {
+    $("#end-stars").textContent = started ? "这次介绍里，你一共发现了 " + D.stars.size + " 个互动彩蛋" : "";
   }
   function bars(msg) {
     $("#p2w-win").style.width = win + "%";
@@ -198,6 +239,9 @@
     steps: 3,
     init: function (el) {
       root = el;
+      track = $("#q-trail");
+      ship = $(".q-ship", root);
+      tokens = $$(".q-flight i", root);
       fx = D.hiDPI($("#end-fx"));
       build();
       var range = $("#bloom-range");
@@ -226,35 +270,43 @@
         if (started) { D.next(); return; }
         started = true;
         $("#go-box").classList.add("started");
-        this.textContent = "学习开始了 →";
         pulse = 1;
         burst();
         D.award("start", "按下了 PRESS START");
-        $("#end-stars").textContent = "这次介绍里，你一共发现了 " + D.stars.size + " 个互动彩蛋 ⭐";
+        countAwards();
       };
       bars("点一点，哪种赢法更好玩？");
     },
     enter: function () {
       m = 0; mT = 0; auto = true; bits = [];
-      if (started) { started = false; $("#go-box").classList.remove("started"); $("#press-start").textContent = "▶ PRESS START · 开始学习"; }
+      started = false;
+      $("#go-box").classList.remove("started");
+      fx.clearRect(0, 0, 1600, 900);
     },
     setStep: function (i) {
       step = i;
       $$(".end-step", root).forEach(function (s, k) { s.classList.toggle("on", k === i); });
-      if (i === 2) $("#end-stars").textContent = started && D.stars.size ? "这次介绍里，你一共发现了 " + D.stars.size + " 个互动彩蛋 ⭐" : "";
+      if (i === 1) updateFlight(0);
+      if (i === 2) countAwards();
+      if (i !== 2 && bits.length) { bits = []; fx.clearRect(0, 0, 1600, 900); }
+      // Offset the camera so the flower stays upright beside the closing line.
+      if (ready) K.camera.setViewOffset(K.w, K.h, i === 2 ? 400 : 0, 0, K.w, K.h);
     },
     tick: function (dt) {
       t += dt;
       drawFx(dt);
       if (step === 0) { if (auto) mT = Math.min(1, mT + dt * 0.135); }
-      else if (step === 1) mT = 0.19;
-      else mT = started ? 1 : 0.3;
+      else if (step === 1) {
+        mT = 0.19;
+        if (progress !== win || !trackLength) updateFlight(dt);
+      }
+      else mT = started ? 1 : 0.62;
       m += (mT - m) * Math.min(1, dt * (step === 0 ? 5 : 1.6));
       var range = $("#bloom-range");
       if (!grabbing && range) range.value = Math.round(m * 1000);
       $("#bloom-b2").style.opacity = smooth(0.7, 0.96, m);
       if (!ready) return;
-      var want = step === 0 ? { y: 0.25, s: 0.9, dim: 1 } : step === 1 ? { y: 0.6, s: 0.7, dim: 0 } : { y: 0.98, s: 0.5, dim: 1 };
+      var want = step === 0 ? { y: 0.25, s: 0.9, dim: 1 } : step === 1 ? { y: 0.6, s: 0.7, dim: 0 } : { y: 0.09, s: 0.96, dim: 1 };
       var e = Math.min(1, dt * 2.4);
       pose.y += (want.y - pose.y) * e; pose.s += (want.s - pose.s) * e; pose.dim += (want.dim - pose.dim) * e;
       pulse = Math.max(0, pulse - dt * 1.3);

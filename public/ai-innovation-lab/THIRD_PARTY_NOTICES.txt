@@ -1,10 +1,10 @@
 Opening photographs
 
-assets/art/ink-brush-perkins.webp
-Japanese calligraphy in action 01 (2015) by Douglas Perkins
-https://commons.wikimedia.org/wiki/File:Japanese_calligraphy_in_action_01.jpg
-Creative Commons Attribution 4.0 International
-https://creativecommons.org/licenses/by/4.0/
+assets/art/papyrus-29822063.webp
+Pexels photo 29822063
+https://images.pexels.com/photos/29822063/pexels-photo-29822063.jpeg
+Pexels license
+https://www.pexels.com/license/
 
 assets/art/slide-show-nci-1940.webp
 NCI's First Scientific Staff (June 1940), National Cancer Institute, Visuals Online ID 1896

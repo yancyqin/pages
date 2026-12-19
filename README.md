@@ -16,12 +16,15 @@ python3 -m http.server 8000 --directory public
 
 用左右方向键翻页，也可以点底栏的目录跳转。按 F 进入或退出全屏。手机建议横屏。
 
-- 第 1 页按方向键看纸条、胶片和后面三种演示形式。
+- 第 1 页按方向键，依次看纸莎草画、幻灯片放映现场、PowerPoint、精美模板和 AI 互动页。
 - [第 8 页《夺星棋》](https://pages.lucasacademy.org/ai-innovation-lab/#8) 可以换规则和对手。点高亮格子，或用 WASD 移动飞船。
 - [第 9 页《一根冰棍》](https://pages.lucasacademy.org/ai-innovation-lab/#9) 可以点选冰棍、女孩、胳膊和太阳。在左边写下联想、读故事，再回看自己选的位置。勾选「按实物比例重画」对照两幅画。
 - [第 11 页《带走什么》](https://pages.lucasacademy.org/ai-innovation-lab/#11) 点宝箱打开，再点一次合上。
+- [第 12 页《学习的开始》](https://pages.lucasacademy.org/ai-innovation-lab/#12) 花开时出现「还能带走什么？」，按右方向键进入[「带走问题，带走思考。」](https://pages.lucasacademy.org/ai-innovation-lab/#12.2)，比较两种游戏玩法，看看 Lucas 的草稿和准备稿。再翻一步，按两次「PRESS START」进入致谢页。
+- [第 13 页《谢谢 · Q&A》](https://pages.lucasacademy.org/ai-innovation-lab/#13) 点画面进入问答，再点画面记录已回答的问题。按右方向键进入报名页。
+- [第 14 页《春季首期课程》](https://pages.lucasacademy.org/ai-innovation-lab/#14) 选择时段查看一周的课表，切换校区查看地址。
 
-第 1 页的纸笔照片由 [Douglas Perkins](https://commons.wikimedia.org/wiki/File:Japanese_calligraphy_in_action_01.jpg) 拍摄，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。放映现场使用[美国国家癌症研究所 1940 年的档案照](https://commons.wikimedia.org/wiki/File:Nci%27s_first_scientific_staff.jpg)。两张照片均缩小并转换为 WebP，放映时按画框显示局部。
+第 1 页的纸莎草画来自 [Pexels 图片 29822063](https://images.pexels.com/photos/29822063/pexels-photo-29822063.jpeg)，使用条款见 [Pexels 许可](https://www.pexels.com/license/)。放映现场使用[美国国家癌症研究所 1940 年的档案照](https://commons.wikimedia.org/wiki/File:Nci%27s_first_scientific_staff.jpg)。两张照片均缩小并转换为 WebP，放映时按画框显示局部。
 
 第 9 页的两张蜡笔画为 AI 示意重绘。第 11 页的宝箱与宝物、星空背景及首页封面也使用了生成图。第三方代码声明见 [THIRD_PARTY_NOTICES.txt](public/ai-innovation-lab/THIRD_PARTY_NOTICES.txt)。
 

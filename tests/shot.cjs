@@ -1,9 +1,9 @@
 // Screenshots for looking at a slide: the checks only prove that things run, not that they look right.
 //
 //   node tests/shot.cjs 10            slide 10, first step            -> tests/out/s10.png
-//   node tests/shot.cjs 10.3 13.1 5   several at once (slide.step)
+//   node tests/shot.cjs 10.3 12.1 5   several at once (slide.step)
 //   node tests/shot.cjs --dsf 2 10    at retina scale
-//   node tests/shot.cjs --wait 6000 13   wait longer before the shot (slide 13 blooms over ~7 s)
+//   node tests/shot.cjs --wait 7600 12   wait longer before the shot (slide 12 blooms over ~7 s)
 const path = require('path');
 const { OUT, openChrome, fps } = require('./lib.cjs');
 

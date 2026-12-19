@@ -46,7 +46,7 @@ const { OUT, SWEEP, playwright, newestWebKit, serve, watch, state, sweep, checks
   await page.waitForTimeout(900);
 
   // the other WebGL slides: a screenshot each to look at
-  for (const [i, name, wait] of [[3, 's4', 2500], [5, 's6', 2500], [12, 's13', 7000], [13, 's14', 3500]]) {
+  for (const [i, name, wait] of [[3, 's4', 2500], [5, 's6', 2500], [11, 's12', 7600], [12, 's13', 3500], [13, 's14', 500]]) {
     await page.evaluate(g => Deck.go(g, 0), i);
     await page.waitForTimeout(wait);
     await page.screenshot({ path: path.join(OUT, 'webkit-' + name + '.png') });
