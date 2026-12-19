@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kerr black hole — optics experiment</title>
+    <!--
+      A DEVELOPMENT STUDY PAGE, deliberately not a build entry.
+
+      Like `black-hole-model-preview.html` beside it, this file is absent from
+      `vite.config.ts`'s `rollupOptions.input`, so the dev server serves it and
+      no production bundle contains a byte of it. That is what lets it carry a
+      panel of real `<input type="range">` sliders: the museum may not (a
+      focused form control inside full screen raises WebKit's phishing
+      warning, and `tests/fullscreen-no-form-controls.test.js` enforces it),
+      but a page nobody ships and nobody enters full screen on may.
+
+      What it is for: everything in the implementation plan's M1 to M4 that has
+      to be LOOKED at rather than asserted — the camera flown to any angle, the
+      spin moved while watching, the diagnostic views, the frame-time record,
+      and the pixel-by-pixel comparison against the float64 CPU reference.
+    -->
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; overflow: hidden; background: #04060b; color: #e9edf5; }
+      canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+      canvas.dragging { cursor: grabbing; }
+      aside {
+        position: fixed; top: 14px; left: 14px; width: min(330px, calc(100vw - 28px));
+        max-height: calc(100vh - 28px); overflow: auto; padding: 14px 15px;
+        border: 1px solid rgba(120, 170, 255, .26); border-radius: 13px;
+        background: rgba(6, 9, 16, .88); backdrop-filter: blur(14px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, .5); font-size: 12px;
+      }
+      h1 { margin: 0 0 4px; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+      h2 {
+        margin: 16px 0 6px; font-size: 10px; font-weight: 650; letter-spacing: .09em;
+        text-transform: uppercase; color: #7fa8d8;
+      }
+      p.lede { margin: 0 0 6px; color: #92a0b6; line-height: 1.45; }
+      label { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin: 9px 0; }
+      label > span:last-of-type { color: #7fd0ff; font-variant-numeric: tabular-nums; }
+      input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: #4aa8ff; margin: 2px 0 0; }
+      select, button {
+        color: inherit; border: 1px solid #2b3a52; border-radius: 7px;
+        background: #101725; padding: 6px 8px; font: inherit; font-size: 12px;
+      }
+      select { grid-column: 1 / -1; }
+      .row { display: flex; gap: 7px; margin-top: 10px; }
+      button { flex: 1; cursor: pointer; }
+      button:hover { border-color: #4aa8ff; }
+      .readout {
+        margin-top: 11px; padding: 9px 10px; border-radius: 8px; background: #0a1120;
+        border: 1px solid #1c2740; font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: #9fb6d4; white-space: pre-wrap;
+      }
+      .fold {
+        position: fixed; top: 14px; left: 14px; z-index: 2; padding: 5px 9px;
+        font-size: 11px; color: #9fb6d4; background: rgba(6, 9, 16, .88);
+        border: 1px solid rgba(120, 170, 255, .26); border-radius: 8px; cursor: pointer;
+      }
+      .fold:hover { border-color: #4aa8ff; color: #e9edf5; }
+      body.folded aside { display: none; }
+      aside { padding-top: 40px; }
+      /* The panel is taller than any screen. Say so at its bottom edge rather
+         than relying on a scrollbar that hides itself. */
+      aside {
+        -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+      }
+      .hint {
+        position: fixed; right: 14px; bottom: 12px; color: #58657c; font-size: 11px;
+        text-align: right; line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <button id="fold" class="fold" type="button" title="Hide or show the panel (P)">Hide panel</button>
+    <aside>
+      <h1>Kerr black hole</h1>
+      <p class="lede">
+        Null geodesics integrated in Cartesian Kerr–Schild coordinates, one adaptive
+        Dormand–Prince ray per pixel. Drag to orbit, scroll to close in.
+      </p>
+
+      <h2>The look</h2>
+      <label>Skin
+        <select id="skin"></select>
+      </label>
+      <label>Quality
+        <select id="quality"></select>
+      </label>
+
+      <h2>The hole</h2>
+      <label>Spin a* <span id="spinValue"></span>
+        <input id="spin" type="range" min="-0.998" max="0.998" step="0.002" value="0.9" />
+      </label>
+
+      <h2>The camera</h2>
+      <label>Distance <span id="distanceValue"></span>
+        <input id="distance" type="range" min="4" max="120" step="0.5" value="26" />
+      </label>
+      <label>Inclination <span id="inclinationValue"></span>
+        <input id="inclination" type="range" min="-190" max="190" step="0.5" value="83" />
+      </label>
+      <label>Azimuth <span id="azimuthValue"></span>
+        <input id="azimuth" type="range" min="-360" max="360" step="0.5" value="-90" />
+      </label>
+      <label>Roll <span id="rollValue"></span>
+        <input id="roll" type="range" min="-180" max="180" step="1" value="0" />
+      </label>
+      <label>Field of view <span id="fovValue"></span>
+        <input id="fov" type="range" min="15" max="110" step="1" value="52" />
+      </label>
+
+      <h2>The gas</h2>
+      <label>What is there
+        <select id="diskMode">
+          <option value="2" selected>Emitting gas</option>
+          <option value="1">Numbered test disk</option>
+          <option value="0">Nothing — lensing only</option>
+        </select>
+      </label>
+      <label>Rotation
+        <select id="rotation" title="Clockwise is the same world in a mirror — hole, gas, clumps, hot spot and sky reflected together — so it looks exactly the same, the other way round.">
+          <option value="1" selected>Counter-clockwise</option>
+          <option value="-1">Clockwise — the mirror image</option>
+        </select>
+      </label>
+      <label>Gas
+        <select id="diskSense" title="Against the spin, the gas has no stable orbit inside 8.7 r_g at a* = 0.9 where co-rotating gas reaches 2.3, so the inner edge moves out and the temperature peak with it.">
+          <option value="1" selected>With the spin — co-rotating</option>
+          <option value="-1">Against the spin — counter-rotating</option>
+        </select>
+      </label>
+      <label>Test disk surface
+        <select id="opaque">
+          <option value="1" selected>Opaque — stop at the first crossing</option>
+          <option value="0">Transparent — every crossing, halved</option>
+        </select>
+      </label>
+      <label>Outer radius <span id="diskOuterValue"></span>
+        <input id="diskOuter" type="range" min="6" max="60" step="0.5" value="24" />
+      </label>
+      <label>Thickness H/r <span id="heightValue"></span>
+        <input id="height" type="range" min="0.01" max="0.3" step="0.005" value="0.06" />
+      </label>
+      <label>Optical depth <span id="opticalValue"></span>
+        <input id="optical" type="range" min="0.05" max="20" step="0.05" value="5" />
+      </label>
+      <label>Outer thinning <span id="falloffValue"></span>
+        <input id="falloff" type="range" min="0" max="3" step="0.05" value="1.5" />
+      </label>
+      <label>Peak temperature <span id="temperatureValue"></span>
+        <input id="temperature" type="range" min="1200" max="20000" step="100" value="5200" />
+      </label>
+      <label>Structure <span id="turbulenceValue"></span>
+        <input id="turbulence" type="range" min="0" max="0.9" step="0.01" value="0.35" />
+      </label>
+      <label>Brightness
+        <select id="brightness">
+          <option value="0" selected>Bolometric — total power, T⁴</option>
+          <option value="1">Visible — what the eye integrates</option>
+        </select>
+      </label>
+      <label>Structure lifetime <span id="lifetimeValue"></span>
+        <input id="lifetime" type="range" min="0" max="600" step="10" value="90" />
+      </label>
+      <label>Hot spot <span id="hotspotValue"></span>
+        <input id="hotspot" type="range" min="0" max="1" step="0.01" value="0.63" />
+      </label>
+
+      <h2>The background</h2>
+      <label>Sky
+        <select id="skyMode">
+          <option value="0" selected>Marked grid</option>
+          <option value="2">Black</option>
+          <option value="3">One landmark — for counting images of one source</option>
+        </select>
+      </label>
+      <label>Camera
+        <select id="plunge">
+          <option value="0" selected>Hovering — orbit the hole</option>
+          <option value="1">Falling — a timelike geodesic from the distance</option>
+          <option value="2">Falling — the museum's own capture orbit, on its schedule</option>
+        </select>
+      </label>
+      <label>Fall progress <span id="plungeAtValue"></span>
+        <input id="plungeAt" type="range" min="0" max="1" step="0.005" value="0" />
+      </label>
+
+      <h2>Quality, by hand</h2>
+      <label>Rays per CSS pixel <span id="scaleValue"></span>
+        <input id="scale" type="range" min="0.25" max="2" step="0.05" value="0.75" />
+      </label>
+      <label>Step tolerance <span id="toleranceValue"></span>
+        <input id="tolerance" type="range" min="-9" max="-3" step="0.25" value="-5" />
+      </label>
+      <label>Step budget <span id="budgetValue"></span>
+        <input id="budget" type="range" min="128" max="4096" step="64" value="1200" />
+      </label>
+      <label>Far boundary <span id="farValue"></span>
+        <input id="far" type="range" min="100" max="4000" step="50" value="600" />
+      </label>
+      <label>Gas sample length <span id="segmentValue"></span>
+        <input id="segment" type="range" min="0.05" max="2" step="0.05" value="0.25" />
+      </label>
+      <label>Exposure <span id="exposureValue"></span>
+        <input id="exposure" type="range" min="0.05" max="6" step="0.05" value="1.6" />
+      </label>
+
+      <h2>Look at</h2>
+      <label>View
+        <select id="view">
+          <option value="0" selected>The picture</option>
+          <option value="1">What each ray did</option>
+          <option value="2">What each ray cost</option>
+          <option value="3">Frequency shift</option>
+        </select>
+      </label>
+
+      <div class="row">
+        <button id="play">Play time</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="row">
+        <button id="compare">Compare with CPU</button>
+        <button id="link">Copy link</button>
+      </div>
+      <div class="readout" id="readout">starting…</div>
+    </aside>
+    <div class="hint">
+      drag orbit &middot; wheel distance &middot; <b>[</b>/<b>]</b> inclination &middot; <b>,</b>/<b>.</b> roll
+      <br />every setting is in the URL — copy the link to reproduce a frame exactly
+    </div>
+    <script src="kerr.js"></script>
+<script>
+/* Deck copy: Esc inside this page tells the slide deck to close it. */
+window.addEventListener("keydown", function (e) { if (e.key === "Escape" && window.parent !== window) window.parent.postMessage({ deck: "escape" }, "*"); });
+</script>
+    <script>
+      /* Deck copy: open with the control panel folded; press P or the button to show it. */
+      if (!/[?&]panel=1/.test(location.search)) { var f = document.getElementById("fold"); if (f) f.click(); }
+    </script>
+  </body>
+</html>

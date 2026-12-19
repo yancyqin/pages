@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数学过山车 · The Manifold</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #03040a; overflow: hidden; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; color: #eaf2ff; }
+  #view { display: block; width: 100vw; height: 100vh; }
+  #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  #bar button { border: 1px solid rgba(121,230,255,.45); border-radius: 999px; padding: 10px 18px; background: rgba(6,12,24,.72); color: #dff6ff; font: 700 16px inherit; cursor: pointer; backdrop-filter: blur(8px); }
+  #bar button:hover { border-color: #79e6ff; }
+  #bar button.on { background: #f6bd62; border-color: #f6bd62; color: #1a1206; }
+  #status { position: fixed; left: 16px; top: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(6,12,24,.6); font: 700 15px "SF Mono", Menlo, monospace; color: #9fe9ff; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="fade"></div>
+<div id="status"></div>
+<div id="bar">
+  <button id="overview" type="button">总览</button>
+  <button type="button" data-track="line">坐上 y = kx</button>
+  <button type="button" data-track="parabola">坐上 抛物线</button>
+  <button type="button" data-track="mobius">坐上 莫比乌斯环</button>
+  <button type="button" data-track="goldenFunnel">坐上 黄金螺旋 → 黑洞</button>
+</div>
+<script src="coaster.js"></script>
+<script>
+/* Deck copy: Esc inside this page tells the slide deck to close it. */
+window.addEventListener("keydown", function (e) { if (e.key === "Escape" && window.parent !== window) window.parent.postMessage({ deck: "escape" }, "*"); });
+</script>
+</body>
+</html>

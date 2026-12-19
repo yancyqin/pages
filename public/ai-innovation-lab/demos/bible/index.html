@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="application-name" content="Bible Memory" />
+    <meta name="apple-mobile-web-app-title" content="Bible Memory" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://bible.lucasacademy.org/" />
+    <meta
+      name="description"
+      content="Bible Memory — study a passage, then rebuild it word by word. A calm scripture memory game from Lucas Academy."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lucas Academy" />
+    <meta property="og:title" content="Bible Memory | Lucas Academy" />
+    <meta
+      property="og:description"
+      content="Study a Bible passage, then rebuild it word by word in this calm scripture memory game."
+    />
+    <meta property="og:url" content="https://bible.lucasacademy.org/" />
+    <meta
+      property="og:image"
+      content="https://bible.lucasacademy.org/og-bible-sequence.png?v=bible-memory-20261211"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Bible Memory, a scripture memory game from Lucas Academy"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bible Memory | Lucas Academy" />
+    <meta
+      name="twitter:description"
+      content="Study a Bible passage, then rebuild it word by word in this calm scripture memory game."
+    />
+    <meta
+      name="twitter:image"
+      content="https://bible.lucasacademy.org/og-bible-sequence.png?v=bible-memory-20261211"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Bible Memory",
+        "url": "https://bible.lucasacademy.org/",
+        "description": "A scripture memory game where players study a Bible passage and rebuild it word by word.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "inLanguage": "en",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Lucas Academy",
+          "url": "https://lucasacademy.org/"
+        }
+      }
+    </script>
+    <title>Bible Memory | Lucas Academy</title>
+    <link rel="stylesheet" href="./assets/index-fQiYKMHE.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  <script>
+/* Deck copy: runs from file://. Book text is loaded from script files instead of fetch(). */
+(function () {
+  var real = window.fetch ? window.fetch.bind(window) : null;
+  window.__BOOKS = {};
+  function respond(data) { return new Response(JSON.stringify(data), { status: 200, headers: { "content-type": "application/json" } }); }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || String(input);
+    var m = /(?:^|\/)(cuv|web)\/([A-Za-z0-9]+)\.json/.exec(url);
+    if (m) {
+      var key = m[1] + "/" + m[2];
+      if (window.__BOOKS[key]) return Promise.resolve(respond(window.__BOOKS[key]));
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = "./" + key + ".js";
+        s.onload = function () { window.__BOOKS[key] ? resolve(respond(window.__BOOKS[key])) : reject(new TypeError("missing " + key)); };
+        s.onerror = function () { reject(new TypeError("offline copy: " + key)); };
+        document.head.appendChild(s);
+      });
+    }
+    if (/^\/api\//.test(url) || /^file:\/\/\/api\//.test(url)) return Promise.reject(new TypeError("offline copy: no API"));
+    return real ? real(input, init) : Promise.reject(new TypeError("no fetch"));
+  };
+})();
+</script>
+<script src="./assets/main.js"></script>
+<script>
+/* Deck copy: Esc inside this page tells the slide deck to close it. */
+window.addEventListener("keydown", function (e) { if (e.key === "Escape" && window.parent !== window) window.parent.postMessage({ deck: "escape" }, "*"); });
+</script>
+</body>
+</html>

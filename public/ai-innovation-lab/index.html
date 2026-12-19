@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 创客实验室 · 五周创作计划 · 互动介绍</title>
+<meta name="description" content="AI 创客实验室 · 五周创作计划，体验夺星棋和互动美术馆，了解学生怎样用 AI 做出自己的作品。">
+<meta property="og:image" content="https://pages.lucasacademy.org/cover.webp">
+<link rel="icon" href="assets/art/mark.svg">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="app">
+<div id="viewport">
+<div id="stage">
+
+<!-- ============ 1 · 演示文稿的进化 ============ -->
+<section class="slide s1 dark" data-id="evo" data-title="演示文稿的进化" aria-hidden="true">
+  <div class="s1-head">
+    <p class="kicker">开场 · Slides 是怎么来的</p>
+    <h2>从手传的纸条，到会回应你的页面</h2>
+  </div>
+  <div class="evo-screen" id="evo-screen">
+    <div class="era era0">
+      <img class="evo-photo" src="assets/art/handnote.webp" alt="旧木桌上的毛笔和纸条，纸上手写着「明日桥头见」，下方画了小桥、树和等候的人。" fetchpriority="high">
+    </div>
+    <div class="era era1">
+      <img class="evo-photo" src="assets/art/film-slides.webp" alt="老式幻灯机的镜头旁，几张装在方形片框里的透明风景胶片。">
+      <p class="film-cap">英文 slide 这个词，原本就是一张张透明的幻灯片</p>
+    </div>
+    <div class="era era2">
+      <div class="win95">
+        <div class="w-title"><span>Microsoft PowerPoint - [AI创客实验室.ppt]</span><span class="w-btns"><i>_</i><i>□</i><i>×</i></span></div>
+        <div class="w-menu"><span>文件(F)</span><span>编辑(E)</span><span>视图(V)</span><span>插入(I)</span><span>格式(O)</span><span>工具(T)</span><span>幻灯片放映(D)</span><span>帮助(H)</span></div>
+        <div class="w-body">
+          <div class="w-thumbs"><div class="th on">1</div><div class="th">2</div><div class="th">3</div></div>
+          <div class="w-slide">
+            <p class="wordart">AI 创客实验室</p>
+            <ul class="ppt-list"><li>◆ 五周 10 次课</li><li>◆ 小组创作 + 周五工坊</li><li>◆ 还有超多动画！！</li></ul>
+            <svg class="clipart" viewBox="0 0 120 150" aria-hidden="true">
+              <circle cx="60" cy="56" r="42" fill="#ffe94d" stroke="#000" stroke-width="3"/>
+              <rect x="40" y="96" width="40" height="30" rx="4" fill="#bbb" stroke="#000" stroke-width="3"/>
+              <path d="M40 106h40M40 116h40" stroke="#000" stroke-width="2"/>
+              <path d="M48 66q12 -28 24 0" fill="none" stroke="#e07b00" stroke-width="4"/>
+              <g stroke="#ff8800" stroke-width="4"><path d="M60 2v-10M12 20l-8 -8M108 20l8 -8M0 56h-10M120 56h10"/></g>
+            </svg>
+          </div>
+        </div>
+        <div class="w-status">幻灯片 1 / 3 &nbsp;|&nbsp; 默认设计模板 &nbsp;|&nbsp; 中文(中国)</div>
+      </div>
+    </div>
+    <div class="era era3">
+      <div class="keynote">
+        <img src="assets/classroom.jpg" alt="">
+        <div class="kn-shade"></div>
+        <div class="kn-text">
+          <p class="kn-eyebrow">2027 SPRING · AI INNOVATION LAB</p>
+          <p class="kn-title">AI 创客实验室</p>
+          <p class="kn-sub">五周创作计划 · AI 项目制实践课程</p>
+        </div>
+      </div>
+    </div>
+    <div class="era era4">
+      <canvas id="evo-canvas" width="1040" height="560"></canvas>
+      <div class="ai-prompt"><span class="ai-badge">对 AI 说</span><span id="ai-typed"></span><span class="caret">▍</span></div>
+      <p class="ai-hint" id="ai-hint">移动鼠标碰一碰 · 点一下，让它散开再拼回来</p>
+    </div>
+  </div>
+  <aside class="evo-meters">
+    <div class="meter"><p class="m-label">漂亮程度</p><p class="m-stars" id="m-fancy"></p></div>
+    <div class="meter"><p class="m-label">做一页大约要</p><div class="m-bar"><i id="m-time"></i></div><p class="m-val" id="m-time-t"></p><p class="m-note" id="m-time-n"></p></div>
+    <div class="meter"><p class="m-label">观众能参与吗？</p><p class="m-play" id="m-play"></p></div>
+    <p class="m-tool" id="m-tool"></p>
+    <p class="m-foot">时间为大致示意</p>
+  </aside>
+  <ol class="evo-line" id="evo-line">
+    <li><button type="button" data-era="0"><b>纸和笔</b><span>很久以前</span></button></li>
+    <li><button type="button" data-era="1"><b>胶片幻灯</b><span>20 世纪</span></button></li>
+    <li><button type="button" data-era="2"><b>PowerPoint</b><span>1990 年代</span></button></li>
+    <li><button type="button" data-era="3"><b>精美模板</b><span>2010 年代</span></button></li>
+    <li><button type="button" data-era="4"><b>AI 互动页</b><span>今天</span></button></li>
+  </ol>
+</section>
+
+<!-- ============ 2 · Yancy ============ -->
+<section class="slide s2" data-id="yancy" data-title="老师 · Yancy" aria-hidden="true">
+  <svg class="s2-bg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6fb"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#s2sky)"/>
+    <path d="M0 520 L180 330 L300 430 L470 250 L640 470 L760 380 L900 520 L0 520Z" fill="#dbe8f6"/>
+    <path d="M410 312 L470 250 L530 326 L500 316 L470 334 L440 318Z" fill="#fff"/>
+    <path d="M0 900 L0 600 Q400 520 800 640 T1600 600 L1600 900Z" fill="#fff"/>
+  </svg>
+  <div class="s2-left">
+    <p class="kicker">认识老师 · 1</p>
+    <div class="who">
+      <img class="who-photo" src="assets/yancy.jpg" alt="Yancy 抱着他的柴犬">
+      <div><h2 class="who-name">Yancy Qin</h2><p class="who-role">项目导师</p></div>
+    </div>
+    <p class="who-howto">滑过旗门，解锁我的故事 <span id="ski-count">0 / 5</span></p>
+    <ol class="story-cards" id="ski-cards">
+      <li><b>工程</b><span>我是一名软件工程管理者，</span></li>
+      <li><b>滑雪</b><span>也是 PSIA 认证的滑雪教练。</span></li>
+      <li><b>软盘</b><span>小时候参加编程竞赛，最美好的记忆是自习时和朋友们用DOS做游戏、再用软盘互相交换。</span></li>
+      <li><b>好奇心</b><span>好奇心驱动的探索，至今仍是我认为最好的学习方式之一。</span></li>
+      <li><b>分享</b><span>于是我们打造了这个项目，大家分享想法，一起好奇。</span></li>
+    </ol>
+  </div>
+  <div class="s2-right panel">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="game">2D 小游戏 · 滑旗门</button>
+      <button type="button" class="tab" data-tab="embed">3D 雪场 · Inception Space</button>
+    </div>
+    <div class="tab-body" data-body="game">
+      <canvas id="ski-canvas" width="920" height="620"></canvas>
+      <div class="game-cover" id="ski-cover">
+        <p class="gc-title">⛷ 滑雪认识 Yancy</p>
+        <p class="gc-text">← → 方向键，或用鼠标左右带方向<br>滑过旗门就解锁一张故事卡，小心树！</p>
+        <button type="button" class="btn-big" id="ski-start">开始滑雪</button>
+      </div>
+      <p class="hud" id="ski-hud"></p>
+    </div>
+    <div class="tab-body" data-body="embed" hidden>
+      <div class="embed" data-src="https://is.lucasacademy.org/snow/?resort=starry&amp;kind=ski" data-link="https://is.lucasacademy.org/snow/" data-poster="assets/snow-starry.jpg" data-title="3D 雪场"></div>
+      <p class="embed-cap">这里直接进入梵高星夜风格的滑道；单独打开还能选五座按公开数据重建的真实雪山。我们和 AI 一起写代码做出来。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · Louise ============ -->
+<section class="slide s3 dark" data-id="louise" data-title="老师 · Louise" aria-hidden="true">
+  <div class="s3-left">
+    <p class="kicker">认识老师 · 2</p>
+    <div class="who">
+      <img class="who-photo" src="assets/louise.jpg" alt="Louise 的照片">
+      <div><h2 class="who-name">Louise Yang</h2><p class="who-role">项目导师</p></div>
+    </div>
+    <p class="who-howto">让机械臂把方块放上扫描台 <span id="bot-count">0 / 5</span></p>
+    <ol class="story-cards" id="bot-cards">
+      <li><b>UC Irvine</b><span>Louise 拥有 UC Irvine 的 EECS 硕士学位，</span></li>
+      <li><b>机器人</b><span>背景涵盖计算机视觉、机器人技术和 AI 系统。</span></li>
+      <li><b>计算机视觉</b><span>她在计算机视觉与计算优化方面的工作，</span></li>
+      <li><b>清晰思考</b><span>逐渐发展成更广泛的兴趣：帮助人们借助技术更清晰地思考。</span></li>
+      <li><b>创造力</b><span>在 Lucas Academy，她帮助学生把 AI 和编程当作好奇心、创造力以及构建自己想法的材料。</span></li>
+    </ol>
+  </div>
+  <div class="s3-right panel panel-dark">
+    <div class="bot-top">
+      <p class="bot-title">🦾 机械臂实验台</p>
+      <p class="bot-read" id="bot-read">θ₁ 0° · θ₂ 0° · θ₃ 0°</p>
+      <button type="button" class="btn-ghost" id="bot-auto">▶ 自动演示</button>
+      <button type="button" class="btn-ghost" id="bot-reset">重来</button>
+    </div>
+    <canvas id="bot-canvas" width="920" height="560"></canvas>
+    <p class="bot-help">鼠标移动 = 机械臂跟着走 · 点一下 = 抓起 / 放下方块 · 放到右边扫描台，机器人就会“认出”它</p>
+  </div>
+</section>
+
+<!-- ============ 点子 → AI：3D 梵高展厅 ============ -->
+<section class="slide s4 dark full3d" data-id="idea" data-title="点子 → AI → 作品" aria-hidden="true">
+  <canvas id="room-canvas" width="1600" height="900"></canvas>
+  <div class="hud-top">
+    <p class="kicker">课程理念</p>
+    <h2>有了点子，怎样用 AI 把它做出来？</h2>
+    <p class="hud-sub">同伴找不到《星夜》，也就走不到后面的星空大厅。对 AI 说哪一句？</p>
+  </div>
+  <div class="room-views"><button type="button" data-zone="room" class="on">梵高展厅</button><button type="button" data-zone="hall">星空大厅</button><button type="button" data-zone="all">全景</button></div>
+  <p class="hud-hint">拖动可以转着看 · 点一幅画换一幅</p>
+  <div class="room-bar">
+    <button type="button" class="room-fix" data-fix="route"><b>改动线</b><span>“把隔墙往前挪”</span></button>
+    <button type="button" class="room-fix" data-fix="sign"><b>加路标</b><span>“地上画箭头，指向《星夜》”</span></button>
+    <button type="button" class="room-fix" data-fix="light"><b>调灯光</b><span>“给《星夜》打一束光”</span></button>
+    <button type="button" class="btn-big" id="room-walk">▶ 请同伴走一遍</button>
+    <p class="room-result" id="room-result">先请同伴走一遍。</p>
+  </div>
+</section>
+
+<!-- ============ 两个方向 · 八张选题卡（四张可以玩） ============ -->
+<section class="slide s6 dark" data-id="topics" data-title="两个方向 · 八张卡" aria-hidden="true">
+  <p class="kicker">创作方向与选题</p>
+  <h2>两个方向，八张卡。抽一张？</h2>
+  <div class="gacha-heads"><span class="tag-a">AI CREATIVE LAB · AI 创意与游戏开发</span><span class="tag-b">AI DEVELOPER LAB · AI 编程与产品开发</span></div>
+  <div class="gacha" id="gacha"></div>
+  <div class="gacha-foot">
+    <button type="button" class="btn-big" id="gacha-draw">抽一张</button>
+    <span class="gacha-count" id="gacha-count">0 / 8</span>
+    <p>同期开放，不分初级高级 · 课前选一个题目和一个备选，也可自拟 · 每组 3–5 人</p>
+  </div>
+  <div class="demo-stage" id="demo-stage" hidden>
+    <div class="demo-topbar"><button type="button" class="btn-ghost" id="demo-back">← 回到卡牌</button><b id="demo-name"></b></div>
+    <div class="demo-pane" data-demo="coaster" hidden><div class="embed" data-src="demos/coaster/index.html" data-poster="assets/poster-coaster.jpg" data-title="The Manifold · 数学过山车" data-from="Inception Space"></div></div>
+    <div class="demo-pane" data-demo="site" hidden><div class="embed" data-nofocus data-src="https://lucasacademy.org/" data-poster="assets/poster-site.jpg" data-title="lucasacademy.org" data-from="Lucas Academy"></div></div>
+    <div class="demo-pane phone" data-demo="bible" hidden><div class="phone-frame"><div class="embed" data-src="demos/bible/index.html?passage=JHN.3.16&amp;translation=CUV" data-link="demos/bible/index.html" data-poster="assets/poster-bible.jpg" data-title="Bible Memory" data-from="Lucas Academy"></div></div></div>
+    <div class="demo-pane" data-demo="kerr" hidden><div class="embed" data-src="demos/kerr/index.html?scale=0.5&amp;segment=1" data-poster="assets/poster-kerr.jpg" data-title="黑洞光学实验" data-from="Inception Space"></div></div>
+  </div>
+</section>
+
+<!-- ============ 五周闯关地图（3D） ============ -->
+<section class="slide s7 dark full3d" data-id="weeks" data-title="五周闯关地图" aria-hidden="true">
+  <canvas id="week-canvas" width="1600" height="900"></canvas>
+  <div class="hud-top"><p class="kicker">课堂安排</p><h2>五周闯关地图</h2></div>
+  <div class="wk-chips"><span><b>周二或周三</b>小组创作课 · 60 分钟</span><span><b>周五</b>联合创作工坊 · 90 分钟</span></div>
+  <div class="wk-panel" id="wk-panel">
+    <p class="wk-en" id="wk-en"></p>
+    <p class="wk-big"><span id="wk-num"></span><b id="wk-name"></b></p>
+    <p class="wk-goal" id="wk-goal"></p>
+    <div class="wk-foot"><span id="wk-level"></span><span class="wk-dots" id="wk-dots"><i></i><i></i><i></i><i></i><i></i></span></div>
+  </div>
+</section>
+
+<!-- ============ 学生作品现场展示：弈衡棋局 ============ -->
+<section class="slide sx dark" data-id="chess" data-title="现场展示 · 棋局" aria-hidden="true">
+  <div class="sx-head"><p class="kicker">学生作品 · 现场展示</p><h2>《弈衡棋局》</h2></div>
+  <div class="chess-wrap"><div class="embed" data-src="https://is.lucasacademy.org/?world=museum&amp;room=chess-room-1" data-poster="assets/poster-chess.jpg" data-title="弈衡棋局" data-from="Inception Space"></div></div>
+</section>
+
+<!-- ============ 8 · 夺星棋 ============ -->
+<section class="slide s8 dark" data-id="starchess" data-title="试玩《夺星棋》" aria-hidden="true">
+  <div class="s8-left">
+    <p class="kicker">课程里的一个例子 · 游戏制作</p>
+    <h2>夺星棋</h2>
+    <p class="sc-question">怎样让输的一方也想再玩一局？</p>
+    <p class="sc-rule"><b>基本规则</b>轮流走一格，踩到星星就收下，先拿五颗获胜。</p>
+    <p class="sc-pick-h">三版规则，哪一版更公平？</p>
+    <div class="sc-variants" id="sc-variants">
+      <button type="button" data-v="0" class="on"><b>第 1 周 · 初版</b><span>只有基本规则</span></button>
+      <button type="button" data-v="1"><b>第 2 周 · 自动加速</b><span>落后两颗星，自动多走一格</span></button>
+      <button type="button" data-v="2"><b>第 3 周 · 自己决定</b><span>落后两颗星，得到一次加速，何时用自己定</span></button>
+    </div>
+    <div class="sc-opp" id="sc-opp"><span>对手</span><button type="button" data-o="human" class="on">两人对战</button><button type="button" data-o="bot">和电脑下</button></div>
+  </div>
+  <div class="s8-board">
+    <div class="sc-turn" id="sc-turn" role="status"></div>
+    <div class="sc-map">
+      <div class="sc-axis rows" aria-hidden="true"><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+      <div class="sc-axis cols" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span></div>
+      <div class="board" id="board" role="group" aria-label="7 × 7 夺星棋棋盘"></div>
+    </div>
+    <p class="sc-keys">点击亮起的格子，或用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动飞船</p>
+  </div>
+  <div class="s8-right">
+    <div class="score">
+      <div class="sc-p p0"><i class="ship" aria-hidden="true"></i><span>红方</span><b id="sc-s0">0</b><div class="progress" aria-hidden="true"></div></div>
+      <div class="sc-p p1"><i class="ship" aria-hidden="true"></i><span>蓝方</span><b id="sc-s1">0</b><div class="progress" aria-hidden="true"></div></div>
+    </div>
+    <div class="sc-boost" id="sc-boost"></div>
+    <button type="button" class="sc-use" id="sc-use" hidden>现在用加速，多走一格</button>
+    <div class="sc-chance"><button type="button" class="p0" data-p="0">红方：我觉得还有机会</button><button type="button" class="p1" data-p="1">蓝方：我觉得还有机会</button></div>
+    <div class="sc-history">
+      <p class="sc-log-h">棋谱<span id="sc-moves"></span></p>
+      <ol class="sc-log" id="sc-log"></ol>
+    </div>
+    <div class="sc-actions"><button type="button" id="sc-new">重新开局</button><button type="button" id="sc-swap">互换先后手</button></div>
+  </div>
+</section>
+
+<!-- ============ 9 · 冰棍 ============ -->
+<section class="slide s9" data-id="popsicle" data-title="一根冰棍" aria-hidden="true">
+  <div class="s9-left">
+    <p class="kicker">课程里的一个例子 · 我的作品博物馆</p>
+    <h2>一根<span>冰棍<svg viewBox="0 0 120 17" aria-hidden="true"><path d="M4 12Q48 2 114 6M20 14Q52 7 95 11" fill="none" stroke="#ffc558" stroke-width="5" stroke-linecap="round"/></svg></span>，<br>为什么比人还大？</h2>
+    <p class="lead">朋友花两美元请她吃冰棍。<br>她把冰棍画得比人还大。</p>
+    <ol class="ps-steps" id="ps-steps">
+      <li data-s="0"><b>1</b>点选</li>
+      <li data-s="1"><b>2</b>联想</li>
+      <li data-s="2"><b>3</b>听故事</li>
+      <li data-s="3"><b>4</b>回看</li>
+    </ol>
+    <div class="ps-box" id="ps-box" aria-live="polite"></div>
+    <p class="ps-prompt"><b>孩子对 AI 说</b>“让访客点画里的一处，写下联想；听完作者的故事，再回到那一处。”</p>
+  </div>
+  <div class="s9-right">
+    <div class="tabs">
+      <button type="button" class="tab on" data-tab="art">展品互动 · 示意重绘</button>
+      <button type="button" class="tab" data-tab="embed">3D 美术馆 · Inception Space</button>
+    </div>
+    <div class="tab-body" data-body="art">
+      <div class="ps-stage">
+        <div id="ps-art" role="group" aria-label="示意重绘，点选画里的一处">
+          <img src="assets/art/popsicle.webp" alt="太阳下，朋友伸手递给小女孩一根比她还大的冰棍。">
+          <img src="assets/art/popsicle-small.webp" alt="同一幅画里，冰棍缩小到手掌大小。" aria-hidden="true">
+          <button type="button" class="hot" data-k="sun" aria-label="太阳"></button>
+          <button type="button" class="hot" data-k="girl" aria-label="女孩"></button>
+          <button type="button" class="hot" data-k="arm" aria-label="胳膊"></button>
+          <button type="button" class="hot" data-k="pop" aria-label="冰棍"></button>
+        </div>
+      </div>
+      <div class="ps-tools">
+        <label class="ps-real"><input type="checkbox" id="ps-real">按实物比例重画</label>
+        <span class="ps-note">示意重绘，不是原作</span>
+        <span class="ps-missing" hidden>冰棍只有手掌那么大。画里少掉了什么？</span>
+        <button type="button" class="btn-ghost" id="ps-reset">重新开始</button>
+      </div>
+    </div>
+    <div class="tab-body" data-body="embed" hidden>
+      <div class="embed" data-src="https://is.lucasacademy.org/" data-poster="assets/museum.jpg" data-title="3D 美术馆"></div>
+      <p class="embed-cap">作品放进一座能走进去的 3D 美术馆。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 老师的注意力（3D attention map） ============ -->
+<section class="slide s10 dark full3d" data-id="teaching" data-title="老师的注意力" aria-hidden="true">
+  <canvas id="att-canvas" width="1600" height="900"></canvas>
+  <div class="hud-top"><p class="kicker">Teaching approach</p><h2>老师的注意力</h2></div>
+  <div class="att-chips" id="att-chips"></div>
+  <p class="att-hint">外圈的小点，可以点开</p>
+  <p class="att-note" id="att-note"></p>
+</section>
+
+<!-- ============ 带走什么 ============ -->
+<section class="slide s11 dark" data-id="goals" data-title="带走什么" aria-hidden="true">
+  <p class="kicker">学习成果</p>
+  <h2>五周后，学生带走三样东西</h2>
+  <div class="loot3">
+    <button type="button" class="loot-card" aria-expanded="false" aria-label="打开第一个宝箱">
+      <span class="loot-scene" aria-hidden="true">
+        <img src="assets/art/chest.webp" class="loot-chest" alt="">
+        <img src="assets/art/chest-project.webp" class="loot-reward" alt="">
+      </span>
+      <span class="loot-action">打开宝箱</span>
+      <span class="loot-in" aria-hidden="true"><b>一件作品</b><em>能运行、能演示，还能继续改。</em></span>
+    </button>
+    <button type="button" class="loot-card" aria-expanded="false" aria-label="打开第二个宝箱">
+      <span class="loot-scene" aria-hidden="true">
+        <img src="assets/art/chest.webp" class="loot-chest" alt="">
+        <img src="assets/art/chest-certificate.webp" class="loot-reward" alt="">
+      </span>
+      <span class="loot-action">打开宝箱</span>
+      <span class="loot-in" aria-hidden="true"><b>一张证书</b><em>个人项目完成证书。</em></span>
+    </button>
+    <button type="button" class="loot-card" aria-expanded="false" aria-label="打开第三个宝箱">
+      <span class="loot-scene" aria-hidden="true">
+        <img src="assets/art/chest.webp" class="loot-chest" alt="">
+        <img src="assets/art/chest-habit.webp" class="loot-reward" alt="">
+      </span>
+      <span class="loot-action">打开宝箱</span>
+      <span class="loot-in" aria-hidden="true"><b>一个习惯</b><em>先说预期，再动手试，再改。</em></span>
+    </button>
+  </div>
+  <p class="loot-after">之后还可以：公益项目投稿 · 打磨成个人项目 · 科技展评与竞赛</p>
+</section>
+
+<!-- ============ 12 · 报名 ============ -->
+<section class="slide s12" data-id="signup" data-title="春季首期课程" aria-hidden="true">
+  <div class="s12-left">
+    <p class="kicker">报名咨询</p>
+    <h2>2027 春季首期课程</h2>
+    <p class="s12-date"><b>1 月 12 日至 2 月 12 日</b><span><em>$399</em> / 人</span></p>
+    <p class="s12-sub">3–12 年级 · 每组 3–5 人 · 每周两次，共 10 次课、12.5 小时 · 软件不另收费</p>
+    <p class="pick-h">选一个时段，看看你的一周</p>
+    <div class="timetable" id="timetable">
+      <div class="tt-head tt-g">小组创作课 · 四选一</div><div class="tt-head tt-w">联合创作工坊</div>
+      <button type="button" class="slot" data-d="2" data-t="4:30–5:30"><b>周二</b>4:30–5:30</button>
+      <button type="button" class="slot" data-d="3" data-t="4:30–5:30"><b>周三</b>4:30–5:30</button>
+      <div class="tt-fri"><b>周五</b>4:30–6:00<span>全体参加</span></div>
+      <button type="button" class="slot" data-d="2" data-t="5:30–6:30"><b>周二</b>5:30–6:30</button>
+      <button type="button" class="slot" data-d="3" data-t="5:30–6:30"><b>周三</b>5:30–6:30</button>
+    </div>
+    <p class="tt-note">加州时间下午 · 每周一个小组时段 + 周五工坊 · 1 月 12 / 13 / 15 日起</p>
+  </div>
+  <div class="s12-right">
+    <div class="myweek" id="myweek"></div>
+    <div class="campus">
+      <div class="cp-tabs"><button type="button" class="on" data-c="0">尔湾校区 · Irvine</button><button type="button" data-c="1">钻石吧校区 · Diamond Bar</button></div>
+      <p class="cp-addr" id="cp-addr">200 Spectrum Center Dr., Suite 1460, Irvine, CA 92618</p>
+      <p class="cp-mode"><b>上课方式</b>强烈建议全程线下，提供设备。周中小组课也可通过 Zoom 参加。</p>
+    </div>
+    <div class="contact">
+      <p>滚动招生，分期开班。</p>
+      <div class="phones"><span><b>中文</b>(626) 787-6111</span><span><b>English</b>(626) 347-9478</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 学习的开始 ============ -->
+<section class="slide s13 dark" data-id="start" data-title="学习的开始" aria-hidden="true">
+  <canvas id="end-canvas" width="1600" height="900"></canvas>
+  <canvas id="end-fx" width="1600" height="900"></canvas>
+  <div class="end-step es0">
+    <p class="bloom-line b2" id="bloom-b2">项目的背后是什么？</p>
+    <div class="bloom-ctl"><span>线框</span><input type="range" id="bloom-range" min="0" max="1000" value="0" aria-label="漂亮程度"><span>绽放</span></div>
+  </div>
+  <div class="end-step es1">
+    <div class="two-q">
+      <div class="q-card">
+        <p class="q-title">🎮 游戏不靠 Pay to win，<br>靠什么好玩？</p>
+        <div class="p2w">
+          <div class="p2w-row"><span>胜利</span><div class="p2w-bar"><i id="p2w-win"></i></div></div>
+          <div class="p2w-row"><span>乐趣</span><div class="p2w-bar fun"><i id="p2w-fun"></i></div></div>
+          <div class="p2w-btns"><button type="button" id="p2w-pay">💰 充值，直接赢</button><button type="button" id="p2w-think">🧠 想一步好棋</button></div>
+          <p class="p2w-msg" id="p2w-msg"></p>
+        </div>
+      </div>
+      <div class="q-card">
+        <p class="q-title">🎨 画和视频除了美，<br>我想说什么？</p>
+        <div class="art-row">
+          <div class="art-stack">
+            <figure><img src="assets/lucas-sketch-crop.jpg" alt="Lucas 的草稿：∞ 爱心和张开双臂的人"><figcaption>草稿</figcaption></figure>
+            <span class="art-arrow">↓</span>
+            <figure><img src="assets/lucas-final-crop.jpg" alt="准备稿里的同一个设计"><figcaption>准备稿</figcaption></figure>
+          </div>
+          <div class="art-say"><p>AI 给的是选项，<br>拿主意的是人。</p><span>∞ 爱心和张开的双臂，<br>Lucas 的草稿里就有了。</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="end-step es2">
+    <p class="end-principle">AI 加快执行。<br>目的、判断和意义，在人手里。</p>
+    <div class="go-box" id="go-box">
+      <p class="go-over">课程结束</p>
+      <button type="button" class="press-start" id="press-start">▶ PRESS START · 开始学习</button>
+    </div>
+    <p class="end-stars" id="end-stars"></p>
+  </div>
+</section>
+
+<!-- ============ 谢谢 · Q&A ============ -->
+<section class="slide s14 dark" data-id="thanks" data-title="谢谢 · Q&amp;A" aria-hidden="true">
+  <canvas id="qa-canvas" width="1600" height="900"></canvas>
+  <p class="qa-sub" id="qa-sub">THANK YOU</p>
+  <p class="qa-marks" id="qa-marks" aria-hidden="true"></p>
+  <p class="qa-hint" id="qa-hint">有问题？点一下</p>
+  <p class="end-brand qa-brand">Triple-I Education × Lucas Academy　·　中文 (626) 787-6111　·　English (626) 347-9478</p>
+</section>
+
+</div>
+</div>
+
+<nav id="chrome" aria-label="演示控制">
+  <a class="ch-btn ch-home" id="ch-home" href="../" aria-label="返回首页" hidden>首页</a>
+  <span class="ch-brand">Triple-I Education <i>×</i> Lucas Academy</span>
+  <button type="button" id="ch-contents" class="ch-btn">目录</button>
+  <div class="ch-mid">
+    <button type="button" id="ch-prev" class="ch-arrow" aria-label="上一步">◀</button>
+    <span id="ch-count">1 / 14</span>
+    <span id="ch-title"></span>
+    <button type="button" id="ch-next" class="ch-arrow" aria-label="下一步">▶</button>
+  </div>
+  <div class="ch-dots" id="ch-dots"></div>
+  <span class="ch-stars" id="ch-stars" title="这次介绍里发现的互动彩蛋">⭐ <b id="star-count">0</b></span>
+  <button type="button" id="ch-fs" class="ch-btn">全屏</button>
+</nav>
+<p class="ch-rotate">横屏观看，画面更大</p>
+<div id="contents" hidden><div class="ct-box"><p class="ct-h">目录</p><ol id="ct-list"></ol></div></div>
+<div id="toast" aria-live="polite"></div>
+</div>
+
+<script src="js/deck.js"></script>
+<script src="js/vendor/three.iife.js"></script>
+<script src="assets/tex-vangogh.js"></script>
+<script src="js/three-kit.js"></script>
+<script src="js/s01-evolution.js"></script>
+<script src="js/s02-ski.js"></script>
+<script src="js/s03-robot.js"></script>
+<script src="js/s04-room.js"></script>
+<script src="js/s06-topics.js"></script>
+<script src="js/s07-weeks.js"></script>
+<script src="js/s08-starchess.js"></script>
+<script src="js/s09-popsicle.js"></script>
+<script src="js/s10-teaching.js"></script>
+<script src="js/s11-goals.js"></script>
+<script src="js/s12-signup.js"></script>
+<script src="js/s13-start.js"></script>
+<script src="js/s14-thanks.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

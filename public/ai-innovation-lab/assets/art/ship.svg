@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 128">
+  <defs>
+    <linearGradient id="hull"><stop stop-color="#7488b6"/><stop offset=".23" stop-color="#f0fdff"/><stop offset=".52" stop-color="white"/><stop offset=".54" stop-color="#dae1f4"/><stop offset="1" stop-color="#88a0c3"/></linearGradient>
+    <linearGradient id="wing" x1=".2" y1=".1" x2=".6" y2=".9"><stop stop-color="#ffbaa7"/><stop offset=".3" stop-color="#ff594d"/><stop offset=".75" stop-color="#e81335"/><stop offset="1" stop-color="#790e38"/></linearGradient>
+    <linearGradient id="glass" x2=".5" y2="1"><stop stop-color="#e4ffff"/><stop offset=".34" stop-color="#3bc6f4"/><stop offset=".7" stop-color="#075096"/><stop offset="1" stop-color="#111839"/></linearGradient>
+    <linearGradient id="jet" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#ffdc6d"/><stop offset="1" stop-color="#ff433c" stop-opacity=".1"/></linearGradient>
+    <g id="side">
+      <path fill="url(#jet)" d="m26 90 4 29 6-29zm26 3 8 35 4-36z"/>
+      <path fill="#202b4c" stroke="#7294bd" stroke-width="1.6" d="M24 78h15v19H24zm24 0h12v23H48z"/>
+      <path d="M48 37 8 81 4 97l43-17 9-22" fill="url(#hull)" stroke="#454f7b" stroke-width="1.5"/>
+      <path fill="url(#wing)" d="M44 44 5 83 3 99l7-3 8-13 24-19z"/>
+      <path d="m6 83 35-36M18 83l15-11" stroke="#fff7ec" stroke-width="1.7"/>
+      <path d="M24 87V60l7-22 7 22v25l-6 6z" fill="url(#wing)" stroke="#ffe9e0" stroke-width="1.2"/>
+      <path fill="#fef5eb" d="m26 58 5-15-2 20v16h-3zm-1 21 11-4v5l-11 5z"/>
+      <path d="m30 39 1-11 2 12z" fill="#ff9a74"/>
+      <path d="M42 68 34 95l18-8 8-30z" fill="#bb0f2c" stroke="#441b3d"/>
+    </g>
+  </defs>
+  <use href="#side"/>
+  <use href="#side" transform="translate(120 0) scale(-1 1)"/>
+  <path d="M60 2C43 31 37 70 46 94H74C83 70 77 31 60 2Z" fill="url(#hull)" stroke="#f2fcff" stroke-width="1.6"/>
+  <path d="M60 2 50 25l10-6 10 6z" fill="url(#wing)"/>
+  <path d="M60 27C49 35 44 55 51 69l9 5 9-5c7-14 2-34-9-42" fill="url(#glass)" stroke="#283358" stroke-width="3"/>
+  <path d="M59 31q-10 15-7 28l4-4z" fill="#deffff"/>
+  <path d="m43 63 8 10 9 5 9-5 8-10-3 22-14 9-14-9z" fill="url(#wing)"/>
+  <path d="M49 97h22v4H49zM25 92h12v3H25zm58 0h12v3H83z" fill="#ffefa9"/>
+</svg>

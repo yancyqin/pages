@@ -1,0 +1,6 @@
+# Bundled dependencies embed multi-line shader sources. Keep them byte-exact.
+public/ai-innovation-lab/js/vendor/*.js linguist-generated -whitespace
+public/ai-innovation-lab/demos/coaster/coaster.js linguist-generated -whitespace
+public/ai-innovation-lab/demos/kerr/kerr.js linguist-generated -whitespace
+public/ai-innovation-lab/demos/bible/**/*.js linguist-generated
+public/ai-innovation-lab/assets/tex-vangogh.js linguist-generated
