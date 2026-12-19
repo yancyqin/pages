@@ -1,10 +1,10 @@
-/* Slide 1 — how slides evolved: paper note → film slides → PowerPoint → templates → AI interactive page. */
+/* Slide 1 — how slides evolved: brushwork → projected slides → PowerPoint → templates → AI interactive page. */
 (function () {
   "use strict";
   var D = window.Deck, $ = D.$, $$ = D.$$;
   var ERAS = [
     { fancy: 1, time: 0.42, t: "约 30 分钟", n: "要再传一份？只能重抄一遍", play: false, tool: "纸和笔：写好、画好，一张一张传下去。" },
-    { fancy: 2, time: 1.0, t: "好几天", n: "拍照、冲洗，再一张张装进转盘", play: false, tool: "胶片幻灯机：更漂亮了，可做起来很慢。" },
+    { fancy: 2, time: 1.0, t: "好几天", n: "准备图像、排好顺序，再试放", play: false, tool: "幻灯片更漂亮了，可做起来很慢。" },
     { fancy: 3, time: 0.6, t: "约 1 小时", n: "复制、粘贴，就有新的一页", play: false, tool: "PowerPoint：电子化以后，做 fancy 的步骤一下子变快了。" },
     { fancy: 4, time: 0.36, t: "约 30 分钟", n: "套模板、放照片、加转场", play: false, tool: "精美模板：人人都能做出漂亮的页面。" },
     { fancy: 5, time: 0.07, t: "几分钟", n: "关键是说清楚你想要什么", play: true, tool: "AI 做互动页：页面会动、会回应，观众也能动手参与。" }

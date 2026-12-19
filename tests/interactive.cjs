@@ -46,7 +46,9 @@ const fs = require('node:fs');
       await click('#evo-line [data-era="' + n + '"]');
       const img = page.locator('.era.on img');
       await img.evaluate(i => i.decode());
-      assert.match(await img.getAttribute('src'), n ? /film-slides/ : /handnote/);
+      assert.equal(await img.getAttribute('src'), 'assets/art/' + (n ? 'slide-show-nci-1940.webp' : 'ink-brush-perkins.webp'));
+      const credit = page.locator('.evo-credit:visible');
+      assert.match(await credit.innerText(), n ? /National Cancer Institute/ : /Douglas Perkins/);
     }
     console.log('ok  entry and both opening photos');
     await click('#ch-contents');

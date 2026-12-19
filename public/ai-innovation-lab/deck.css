@@ -95,8 +95,15 @@ h3 { margin: 0; font-size: 32px; color: var(--navy); }
 .evo-screen { position: absolute; left: 80px; top: 172px; width: 1040px; height: 560px; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
 .era { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s; }
 .era.on { opacity: 1; visibility: visible; }
-/* era 0 & 1 — note and mounted slides */
+/* era 0 & 1 — brushwork and a slide presentation */
 .evo-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.era0 .evo-photo { object-position: center 66%; }
+.era1 .evo-photo { object-position: center top; }
+.evo-credit { display: none; position: absolute; bottom: 14px; right: 26px; margin: 0; color: #b4bbce; font-size: 13px; }
+.evo-screen:has(.era0.on) + .evo-meters .credit-ink,
+.evo-screen:has(.era1.on) + .evo-meters .credit-show { display: block; }
+.evo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffffff55; }
+.evo-credit a:hover { color: #fff; }
 .film-cap {
   position: absolute; inset: auto 0 0; margin: 0; padding: 23px 15px 13px;
   background: linear-gradient(transparent, #040715bd 45%, #040715d9);

@@ -21,7 +21,9 @@ python3 -m http.server 8000 --directory public
 - [第 9 页《一根冰棍》](https://pages.lucasacademy.org/ai-innovation-lab/#9) 可以点选冰棍、女孩、胳膊和太阳。在左边写下联想、读故事，再回看自己选的位置。勾选「按实物比例重画」对照两幅画。
 - [第 11 页《带走什么》](https://pages.lucasacademy.org/ai-innovation-lab/#11) 点宝箱打开，再点一次合上。
 
-第 1 页的纸条和胶片为 AI 生成的情景示意。第 9 页的两张蜡笔画为 AI 示意重绘。第 11 页的宝箱与宝物、星空背景及首页封面也使用了生成图。第三方代码声明见 [THIRD_PARTY_NOTICES.txt](public/ai-innovation-lab/THIRD_PARTY_NOTICES.txt)。
+第 1 页的纸笔照片由 [Douglas Perkins](https://commons.wikimedia.org/wiki/File:Japanese_calligraphy_in_action_01.jpg) 拍摄，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。放映现场使用[美国国家癌症研究所 1940 年的档案照](https://commons.wikimedia.org/wiki/File:Nci%27s_first_scientific_staff.jpg)。两张照片均缩小并转换为 WebP，放映时按画框显示局部。
+
+第 9 页的两张蜡笔画为 AI 示意重绘。第 11 页的宝箱与宝物、星空背景及首页封面也使用了生成图。第三方代码声明见 [THIRD_PARTY_NOTICES.txt](public/ai-innovation-lab/THIRD_PARTY_NOTICES.txt)。
 
 ## 检查
 
