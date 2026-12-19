@@ -81,3 +81,9 @@ p { margin: 0; font-size: 17px; color: #536079; line-height: 1.8; }
   h2 { margin: 15px 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 359px) {
+  .brand { font-size: 15px; }
+  .brand img { width: 28px; height: 28px; }
+  .details { padding-inline: 18px; }
+  .details p { font-size: 14px; }
+}

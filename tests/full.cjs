@@ -81,7 +81,15 @@ const { OUT, SWEEP, openChrome, pos, state, frames, sweep, checks } = require('.
   await page.waitForTimeout(900);
   let t = await state(page, 'teaching');
   c.ok('slide 10: clicking an outer dot shows its text', t.sel === 8 && !!t.text && t.dots === 27, t);
-  await page.mouse.click(dp.x, dp.y - 260);
+  // The outer ring moves. A fixed offset from dot 8 can hit a different dot.
+  const blank = await page.evaluate(() => {
+    const c = Deck.ctrls.teaching;
+    const dots = Array.from({ length: c._state().dots }, (_, i) => c._dotScreen(i));
+    const rect = document.querySelector('#att-canvas').getBoundingClientRect();
+    return [0.3, 0.5, 0.7, 0.8].map(f => ({ x: rect.left + 28, y: rect.top + f * rect.height }))
+      .find(pt => dots.every(d => Math.hypot(pt.x - d.x, pt.y - d.y) > 55));
+  });
+  await page.mouse.click(blank.x, blank.y);
   await page.waitForTimeout(400);
   t = await state(page, 'teaching');
   c.ok('slide 10: clicking away hides it', t.sel === -1 && t.text === null, t);

@@ -155,8 +155,10 @@ const fs = require('node:fs');
       }
       await click('#ch-home');
       await page.waitForSelector('.card');
+      await page.waitForLoadState('load');
       for (const width of [320,390,768,844,1200,1440]) {
         await page.setViewportSize({width,height:800});
+        await page.waitForFunction(w => innerWidth === w, width);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'homepage overflow ' + width);
       }
       console.log('ok  mobile navigation, return and homepage sizes');
