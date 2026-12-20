@@ -32,10 +32,10 @@ const fs = require('node:fs');
     };
     if (site) {
       await page.goto(site);
-      assert.equal(await page.locator('.card').count(), 1);
-      assert.equal(await page.locator('.card h2').innerText(), 'AI 创客实验室');
-      assert(await page.locator('.art img').evaluate(i => i.complete && i.naturalWidth > 0));
-      await click('.card');
+      assert.equal(await page.locator('.card').count(), 2);
+      assert.deepEqual(await page.locator('.card h2').allInnerTexts(), ['AI 创客实验室', '圣诞佳音']);
+      for (const img of await page.locator('.art img').all()) assert(await img.evaluate(i => i.complete && i.naturalWidth > 0));
+      await click('.card[href="./ai-innovation-lab/"]');
     } else {
       await page.goto(FILE_URL);
     }

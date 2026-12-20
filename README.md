@@ -1,8 +1,8 @@
 # Lucas Academy Pages
 
-[首页](https://pages.lucasacademy.org/) · [AI 创客实验室介绍](https://pages.lucasacademy.org/ai-innovation-lab/)
+[首页](https://pages.lucasacademy.org/) · [AI 创客实验室介绍](https://pages.lucasacademy.org/ai-innovation-lab/) · [圣诞佳音](https://pages.lucasacademy.org/christmas-2026/)
 
-`public/` 是完整的静态站点，无需构建。首页目前有一张卡片。新增演示时，把自带资源的页面放在 `public/` 下的独立目录，并在 `public/index.html` 的 `.cards` 中增加一个链接。多张卡片会自动排列。
+`public/` 是完整的静态站点，无需构建。首页目前有两张卡片。新增演示时，把自带资源的页面放在 `public/` 下的独立目录，并在 `public/index.html` 的 `.cards` 中增加一个链接。多张卡片会自动排列。
 
 ## 本地运行
 
@@ -26,7 +26,30 @@ python3 -m http.server 8000 --directory public
 
 第 1 页的纸莎草画来自 [Pexels 图片 29822063](https://images.pexels.com/photos/29822063/pexels-photo-29822063.jpeg)，使用条款见 [Pexels 许可](https://www.pexels.com/license/)。放映现场使用[美国国家癌症研究所 1940 年的档案照](https://commons.wikimedia.org/wiki/File:Nci%27s_first_scientific_staff.jpg)。两张照片均缩小并转换为 WebP，放映时按画框显示局部。
 
-第 9 页的两张蜡笔画为 AI 示意重绘。第 11 页的宝箱与宝物、星空背景及首页封面也使用了生成图。第三方代码声明见 [THIRD_PARTY_NOTICES.txt](public/ai-innovation-lab/THIRD_PARTY_NOTICES.txt)。
+第 9 页的两张蜡笔画为 AI 示意重绘。第 11 页的宝箱与宝物、星空背景及首页封面也使用了生成图。圣诞佳音每首歌底部的淡画也是生成图。第三方代码声明见 [THIRD_PARTY_NOTICES.txt](public/ai-innovation-lab/THIRD_PARTY_NOTICES.txt)。
+
+## 圣诞佳音
+
+`public/christmas-2026/` 是圣诞音乐会的歌本：封面、节目单和五首颂歌的歌词，共 52 页。双击 `index.html` 就能打开，不用联网。
+
+- 方向键、空格或点画面翻页，Shift + ← → 换歌。按 1 2 3 全场固定雪、金尘或星光，按 0 回到每首歌各自的风格。E 调特效强弱，T 打开目录，F 全屏。
+- 歌词在 `js/content.js`，按段写，每页 2–4 行。同一段里相邻的两页，上下会淡淡显示衔接的那一句。副歌的那页写成 `{ "refrain": [ … ] }`，显示成金色。
+- 每首歌的粒子风格和底部的淡画在 `js/looks.js` 里设置。淡画的原图是 Codex 生成的黑底白画，放在 `tools/christmas-2026/art-src/`，不发布到网站。改了原图后运行 `python3 tools/christmas-2026/make_art.py tools/christmas-2026/art-src`。
+
+### 私有信息
+
+这个仓库是公开的。`js/content.js` 封面上的主持人、导演、地点、时间，以及每个节目的表演者，都是示例。
+
+真实的那几项写在仓库外面的一个 JSON 里，结构和 `content.js` 一样，只写要换的项。下面的命令把它加密成 `js/sealed.js`，并打印带钥匙的链接（`…/christmas-2026/#k=钥匙`）。
+
+```sh
+node tools/christmas-2026/seal.cjs <私有信息.json>
+```
+
+- 用带钥匙的链接打开时，浏览器在本地解密，换上真实信息。翻页、刷新后钥匙仍留在地址里。没有钥匙或钥匙不对，就照示例显示。
+- 钥匙写在 `#` 后面，浏览器不会把它发给服务器。
+- 钥匙存在 JSON 旁边的同名 `.key` 文件里。改了真实信息就重新运行这条命令，钥匙和链接都不变。
+- 拿到链接的人都能看到真实信息。加密的 `sealed.js` 会留在公开的提交历史里，所以链接一旦外传就收不回。删掉 `.key` 再运行可以换一把钥匙，新链接只解得开新版本，但用旧钥匙仍能解开历史里的旧版本。
 
 ## 检查
 
@@ -37,6 +60,8 @@ node tests/interactive.cjs
 node tests/full.cjs
 node tests/slide10.cjs
 node tests/webkit.cjs
+node tests/christmas-2026.cjs
+CAROLS_PRIVATE=<私有信息.json> node tests/christmas-2026.cjs
 SITE=http://localhost:8000/ node tests/interactive.cjs
 ENGINE=webkit SITE=http://localhost:8000/ node tests/interactive.cjs
 ```
