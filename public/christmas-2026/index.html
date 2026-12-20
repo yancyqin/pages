@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圣诞佳音 · Christmas Carols 2026</title>
+<meta name="description" content="圣诞佳音歌本：五首圣诞颂歌的歌词，每首歌有自己的雪、金尘或星光。">
+<link rel="icon" href="../mark.svg">
+<meta property="og:title" content="圣诞佳音 · Christmas Carols 2026">
+<meta property="og:image" content="https://pages.lucasacademy.org/christmas-2026/cover.webp">
+<link rel="stylesheet" href="carols.css">
+</head>
+<body>
+<!-- 背景、十字架和粒子都画在这张画布上，铺满整个窗口 -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<!-- 每首歌的背景图：贴着窗口底边，很淡 -->
+<div id="art" aria-hidden="true"><div><img alt=""></div><div><img alt=""></div></div>
+<div id="viewport">
+  <div id="stage"><!-- 每一页由 js/deck.js 按 js/content.js 生成 --></div>
+</div>
+
+<nav id="bar" aria-label="翻页控制">
+  <button type="button" id="b-prev" aria-label="上一页">‹</button>
+  <span id="b-count">1 / 1</span>
+  <button type="button" id="b-next" aria-label="下一页">›</button>
+  <span class="sep"></span>
+  <button type="button" id="b-toc">目录</button>
+  <span class="sep"></span>
+  <span class="lab">风格</span>
+  <span id="b-styles"></span>
+  <span class="sep"></span>
+  <button type="button" id="b-level">特效：标准</button>
+  <button type="button" id="b-fs">全屏</button>
+  <a id="b-home" href="../" hidden>首页</a>
+</nav>
+<div id="toc" hidden><div class="toc-box"><ol id="toc-list"></ol><p class="toc-keys">← → 翻页　Shift + ← → 换歌　1 2 3 固定一种风格　0 回到每首歌各自的风格　E 特效强弱　F 全屏</p></div></div>
+<div id="toast" aria-live="polite"></div>
+
+<script src="js/content.js"></script>
+<script src="js/sealed.js"></script><!-- 加密的私有信息：带钥匙的链接打开时才解得开 -->
+<script src="js/looks.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/deck.js"></script>
+<script>Deck.boot();</script>
+</body>
+</html>
