@@ -52,11 +52,11 @@ const fs = require('node:fs');
     }
     console.log('ok  entry and both opening photos');
     await click('#ch-contents');
-    await click('#ct-list li:nth-child(8) button');
+    await click('#ct-list li:nth-child(15) button');
     await page.waitForTimeout(550);
     const game = () => state(page, 'starchess');
     const move = (r, c) => click('.legal[data-r="' + r + '"][data-c="' + c + '"]');
-    assert.equal(await pos(page), '8.1');
+    assert.equal(await pos(page), '15.1');
     assert.equal(await page.locator('.cell').count(), 49);
     assert.equal(await page.locator('.cell.legal').count(), 2);
     assert.equal(await page.locator('.has-star').count(), 9);
@@ -104,7 +104,7 @@ const fs = require('node:fs');
     await click('#sc-new');
     assert.equal(await page.locator('#sc-moves').innerText(), '0 步');
     console.log('ok  spaceships, goal, move history, swaps, both boosts and bot');
-    await go(9);
+    await go(16);
     const spots = { sun: [.15,.15], girl: [.215,.78], arm: [.79,.77], pop: [.52,.31] };
     for (const real of [false, true]) {
       if (real) { spots.arm = [.82,.755]; spots.pop = [.375,.69]; }
@@ -179,7 +179,8 @@ const fs = require('node:fs');
     assert.match(await page.locator('#cp-addr').innerText(), /Diamond Bar/);
     await click('.cp-tabs [data-c="0"]');
     assert.match(await page.locator('#cp-addr').innerText(), /Irvine/);
-    await step('14.1');
+    await step('15.1');
+    await step('14.1', 'ArrowLeft');
     await step('13.2', 'ArrowLeft');
     await step('14.1');
     assert.equal(await page.locator('.slot.on').getAttribute('data-d'), '3');

@@ -216,89 +216,47 @@
   <div class="chess-wrap"><div class="embed" data-src="https://is.lucasacademy.org/?world=museum&amp;room=chess-room-1" data-poster="assets/poster-chess.jpg" data-title="弈衡棋局" data-from="Inception Space"></div></div>
 </section>
 
-<!-- ============ 8 · 夺星棋 ============ -->
-<section class="slide s8 dark" data-id="starchess" data-title="试玩《夺星棋》" aria-hidden="true">
-  <div class="s8-left">
-    <p class="kicker">课程里的一个例子 · 游戏制作</p>
-    <h2>夺星棋</h2>
-    <p class="sc-question">怎样让输的一方也想再玩一局？</p>
-    <p class="sc-rule"><b>基本规则</b>轮流走一格，踩到星星就收下，先拿五颗获胜。</p>
-    <p class="sc-pick-h">三版规则，哪一版更公平？</p>
-    <div class="sc-variants" id="sc-variants">
-      <button type="button" data-v="0" class="on"><b>第 1 周 · 初版</b><span>只有基本规则</span></button>
-      <button type="button" data-v="1"><b>第 2 周 · 自动加速</b><span>落后两颗星，自动多走一格</span></button>
-      <button type="button" data-v="2"><b>第 3 周 · 自己决定</b><span>落后两颗星，得到一次加速，何时用自己定</span></button>
-    </div>
-    <div class="sc-opp" id="sc-opp"><span>对手</span><button type="button" data-o="human" class="on">两人对战</button><button type="button" data-o="bot">和电脑下</button></div>
+<!-- ============ 8 · 给《弈衡棋局》打分（水晶球里 8 个点、三点一面的多面体：工程 4 角 + 游戏设计 4 角；data-solid="star" 换回星形） ============ -->
+<section class="slide s8r dark full3d" data-id="rate" data-title="给《弈衡棋局》打分" data-solid="hull" aria-hidden="true">
+  <canvas id="rate-canvas" width="1600" height="900"></canvas>
+  <svg class="rate-lines" id="rate-lines" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+  <div class="hud-top"><p class="kicker">工程 × 游戏设计 · 自评</p><h2>《弈衡棋局》分析 </h2><p class="hud-sub">最短的那一角，就是下周要改的地方。</p></div>
+  <div class="rate-col" data-family="eng">
+    <p class="rate-fam">工程<span>ENGINEERING</span></p>
+    <ol class="rate-axes">
+      <li data-en="RULES ENGINE" data-score="5" data-q="易位、吃过路兵、棋子复活，每个特殊情况都写对了吗？">规则引擎</li>
+      <li data-en="AI OPPONENT" data-score="3" data-q="电脑会按新规则下棋吗？">电脑对手</li>
+      <li data-en="NETCODE" data-score="4" data-q="对手和观众看到的，是同一盘棋吗？">联机同步</li>
+      <li data-en="DATA" data-score="2" data-q="新规则更公平吗？让胜负数据来回答。">用数据验证</li>
+    </ol>
   </div>
-  <div class="s8-board">
-    <div class="sc-turn" id="sc-turn" role="status"></div>
-    <div class="sc-map">
-      <div class="sc-axis rows" aria-hidden="true"><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
-      <div class="sc-axis cols" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span></div>
-      <div class="board" id="board" role="group" aria-label="7 × 7 夺星棋棋盘"></div>
-    </div>
-    <p class="sc-keys">点击亮起的格子，或用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动飞船</p>
+  <div class="rate-col" data-family="game">
+    <p class="rate-fam">游戏设计<span>GAME DESIGN</span></p>
+    <ol class="rate-axes">
+      <li data-en="CORE RULE" data-score="3" data-q="新规则，一句话说得清吗？">核心规则</li>
+      <li data-en="BALANCE" data-score="4" data-q="落后能追，故意落后可以吗？">平衡</li>
+      <li data-en="STRATEGY" data-score="4" data-q="每一步，是不是有更多选择可以想？">策略选择</li>
+      <li data-en="LUCK × SKILL" data-score="3" data-q="落石带来变数，胜负由什么决定呢？">运气与实力</li>
+    </ol>
   </div>
-  <div class="s8-right">
-    <div class="score">
-      <div class="sc-p p0"><i class="ship" aria-hidden="true"></i><span>红方</span><b id="sc-s0">0</b><div class="progress" aria-hidden="true"></div></div>
-      <div class="sc-p p1"><i class="ship" aria-hidden="true"></i><span>蓝方</span><b id="sc-s1">0</b><div class="progress" aria-hidden="true"></div></div>
-    </div>
-    <div class="sc-boost" id="sc-boost"></div>
-    <button type="button" class="sc-use" id="sc-use" hidden>现在用加速，多走一格</button>
-    <div class="sc-chance"><button type="button" class="p0" data-p="0">红方：我觉得还有机会</button><button type="button" class="p1" data-p="1">蓝方：我觉得还有机会</button></div>
-    <div class="sc-history">
-      <p class="sc-log-h">棋谱<span id="sc-moves"></span></p>
-      <ol class="sc-log" id="sc-log"></ol>
-    </div>
-    <div class="sc-actions"><button type="button" id="sc-new">重新开局</button><button type="button" id="sc-swap">互换先后手</button></div>
-  </div>
+  <p class="rate-q" id="rate-q" aria-live="polite"></p>
+  <button type="button" class="btn-ghost rate-reset" id="rate-reset">重新打分</button>
 </section>
 
-<!-- ============ 9 · 冰棍 ============ -->
-<section class="slide s9" data-id="popsicle" data-title="一根冰棍" aria-hidden="true">
-  <div class="s9-left">
-    <p class="kicker">课程里的一个例子 · 我的作品博物馆</p>
-    <h2>一根<span>冰棍<svg viewBox="0 0 120 17" aria-hidden="true"><path d="M4 12Q48 2 114 6M20 14Q52 7 95 11" fill="none" stroke="#ffc558" stroke-width="5" stroke-linecap="round"/></svg></span>，<br>为什么比人还大？</h2>
-    <p class="lead">朋友花两美元请她吃冰棍。<br>她把冰棍画得比人还大。</p>
-    <ol class="ps-steps" id="ps-steps">
-      <li data-s="0"><b>1</b>点选</li>
-      <li data-s="1"><b>2</b>联想</li>
-      <li data-s="2"><b>3</b>听故事</li>
-      <li data-s="3"><b>4</b>回看</li>
-    </ol>
-    <div class="ps-box" id="ps-box" aria-live="polite"></div>
-    <p class="ps-prompt"><b>孩子对 AI 说</b>“让访客点画里的一处，写下联想；听完作者的故事，再回到那一处。”</p>
-  </div>
-  <div class="s9-right">
-    <div class="tabs">
-      <button type="button" class="tab on" data-tab="art">展品互动 · 示意重绘</button>
-      <button type="button" class="tab" data-tab="embed">3D 美术馆 · Inception Space</button>
-    </div>
-    <div class="tab-body" data-body="art">
-      <div class="ps-stage">
-        <div id="ps-art" role="group" aria-label="示意重绘，点选画里的一处">
-          <img src="assets/art/popsicle.webp" alt="太阳下，朋友伸手递给小女孩一根比她还大的冰棍。">
-          <img src="assets/art/popsicle-small.webp" alt="同一幅画里，冰棍缩小到手掌大小。" aria-hidden="true">
-          <button type="button" class="hot" data-k="sun" aria-label="太阳"></button>
-          <button type="button" class="hot" data-k="girl" aria-label="女孩"></button>
-          <button type="button" class="hot" data-k="arm" aria-label="胳膊"></button>
-          <button type="button" class="hot" data-k="pop" aria-label="冰棍"></button>
-        </div>
-      </div>
-      <div class="ps-tools">
-        <label class="ps-real"><input type="checkbox" id="ps-real">按实物比例重画</label>
-        <span class="ps-note">示意重绘，不是原作</span>
-        <span class="ps-missing" hidden>冰棍只有手掌那么大。画里少掉了什么？</span>
-        <button type="button" class="btn-ghost" id="ps-reset">重新开始</button>
-      </div>
-    </div>
-    <div class="tab-body" data-body="embed" hidden>
-      <div class="embed" data-src="https://is.lucasacademy.org/" data-poster="assets/museum.jpg" data-title="3D 美术馆"></div>
-      <p class="embed-cap">作品放进一座能走进去的 3D 美术馆。</p>
-    </div>
-  </div>
+<!-- ============ 9 · 把梵高房间拆开 ============ -->
+<section class="slide s9a dark full3d" data-id="anatomy" data-title="把梵高房间拆开" aria-hidden="true">
+  <canvas id="an-canvas" width="1600" height="900"></canvas>
+  <svg class="an-lines" id="an-lines" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+  <div class="hud-top"><p class="kicker">艺术设计 · 拆开看</p><h2>把梵高房间拆开</h2></div>
+  <p class="hud-hint">拖动可以转着看</p>
+  <ol class="an-notes" id="an-notes">
+    <li data-part="ceiling"><b>氛围</b><span>抬头，也在夜里</span></li>
+    <li data-part="walls"><b>颜色</b><span>一间房，一套颜色</span></li>
+    <li data-part="light"><b>光</b><span>先照亮最想让你看的</span></li>
+    <li data-part="scale"><b>尺度</b><span>画在眼睛的高度</span></li>
+    <li data-part="floor"><b>动线</b><span>走的顺序，就是故事</span></li>
+    <li data-part="theme"><b>主题</b><span>这间房想说什么？</span></li>
+  </ol>
 </section>
 
 <!-- ============ 老师的注意力（3D attention map） ============ -->
@@ -446,6 +404,92 @@
   </div>
 </section>
 
+
+<!-- ============ 备用 · 夺星棋（原第 8 页） ============ -->
+<section class="slide s8 dark" data-id="starchess" data-title="备用 · 试玩《夺星棋》" aria-hidden="true">
+  <div class="s8-left">
+    <p class="kicker">课程里的一个例子 · 游戏制作</p>
+    <h2>夺星棋</h2>
+    <p class="sc-question">怎样让输的一方也想再玩一局？</p>
+    <p class="sc-rule"><b>基本规则</b>轮流走一格，踩到星星就收下，先拿五颗获胜。</p>
+    <p class="sc-pick-h">三版规则，哪一版更公平？</p>
+    <div class="sc-variants" id="sc-variants">
+      <button type="button" data-v="0" class="on"><b>第 1 周 · 初版</b><span>只有基本规则</span></button>
+      <button type="button" data-v="1"><b>第 2 周 · 自动加速</b><span>落后两颗星，自动多走一格</span></button>
+      <button type="button" data-v="2"><b>第 3 周 · 自己决定</b><span>落后两颗星，得到一次加速，何时用自己定</span></button>
+    </div>
+    <div class="sc-opp" id="sc-opp"><span>对手</span><button type="button" data-o="human" class="on">两人对战</button><button type="button" data-o="bot">和电脑下</button></div>
+  </div>
+  <div class="s8-board">
+    <div class="sc-turn" id="sc-turn" role="status"></div>
+    <div class="sc-map">
+      <div class="sc-axis rows" aria-hidden="true"><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+      <div class="sc-axis cols" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span></div>
+      <div class="board" id="board" role="group" aria-label="7 × 7 夺星棋棋盘"></div>
+    </div>
+    <p class="sc-keys">点击亮起的格子，或用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动飞船</p>
+  </div>
+  <div class="s8-right">
+    <div class="score">
+      <div class="sc-p p0"><i class="ship" aria-hidden="true"></i><span>红方</span><b id="sc-s0">0</b><div class="progress" aria-hidden="true"></div></div>
+      <div class="sc-p p1"><i class="ship" aria-hidden="true"></i><span>蓝方</span><b id="sc-s1">0</b><div class="progress" aria-hidden="true"></div></div>
+    </div>
+    <div class="sc-boost" id="sc-boost"></div>
+    <button type="button" class="sc-use" id="sc-use" hidden>现在用加速，多走一格</button>
+    <div class="sc-chance"><button type="button" class="p0" data-p="0">红方：我觉得还有机会</button><button type="button" class="p1" data-p="1">蓝方：我觉得还有机会</button></div>
+    <div class="sc-history">
+      <p class="sc-log-h">棋谱<span id="sc-moves"></span></p>
+      <ol class="sc-log" id="sc-log"></ol>
+    </div>
+    <div class="sc-actions"><button type="button" id="sc-new">重新开局</button><button type="button" id="sc-swap">互换先后手</button></div>
+  </div>
+</section>
+
+<!-- ============ 备用 · 冰棍（原第 9 页） ============ -->
+<section class="slide s9" data-id="popsicle" data-title="备用 · 一根冰棍" aria-hidden="true">
+  <div class="s9-left">
+    <p class="kicker">课程里的一个例子 · 我的作品博物馆</p>
+    <h2>一根<span>冰棍<svg viewBox="0 0 120 17" aria-hidden="true"><path d="M4 12Q48 2 114 6M20 14Q52 7 95 11" fill="none" stroke="#ffc558" stroke-width="5" stroke-linecap="round"/></svg></span>，<br>为什么比人还大？</h2>
+    <p class="lead">朋友花两美元请她吃冰棍。<br>她把冰棍画得比人还大。</p>
+    <ol class="ps-steps" id="ps-steps">
+      <li data-s="0"><b>1</b>点选</li>
+      <li data-s="1"><b>2</b>联想</li>
+      <li data-s="2"><b>3</b>听故事</li>
+      <li data-s="3"><b>4</b>回看</li>
+    </ol>
+    <div class="ps-box" id="ps-box" aria-live="polite"></div>
+    <p class="ps-prompt"><b>孩子对 AI 说</b>“让访客点画里的一处，写下联想；听完作者的故事，再回到那一处。”</p>
+  </div>
+  <div class="s9-right">
+    <div class="tabs">
+      <button type="button" class="tab on" data-tab="art">展品互动 · 示意重绘</button>
+      <button type="button" class="tab" data-tab="embed">3D 美术馆 · Inception Space</button>
+    </div>
+    <div class="tab-body" data-body="art">
+      <div class="ps-stage">
+        <div id="ps-art" role="group" aria-label="示意重绘，点选画里的一处">
+          <img src="assets/art/popsicle.webp" alt="太阳下，朋友伸手递给小女孩一根比她还大的冰棍。">
+          <img src="assets/art/popsicle-small.webp" alt="同一幅画里，冰棍缩小到手掌大小。" aria-hidden="true">
+          <button type="button" class="hot" data-k="sun" aria-label="太阳"></button>
+          <button type="button" class="hot" data-k="girl" aria-label="女孩"></button>
+          <button type="button" class="hot" data-k="arm" aria-label="胳膊"></button>
+          <button type="button" class="hot" data-k="pop" aria-label="冰棍"></button>
+        </div>
+      </div>
+      <div class="ps-tools">
+        <label class="ps-real"><input type="checkbox" id="ps-real">按实物比例重画</label>
+        <span class="ps-note">示意重绘，不是原作</span>
+        <span class="ps-missing" hidden>冰棍只有手掌那么大。画里少掉了什么？</span>
+        <button type="button" class="btn-ghost" id="ps-reset">重新开始</button>
+      </div>
+    </div>
+    <div class="tab-body" data-body="embed" hidden>
+      <div class="embed" data-src="https://is.lucasacademy.org/" data-poster="assets/museum.jpg" data-title="3D 美术馆"></div>
+      <p class="embed-cap">作品放进一座能走进去的 3D 美术馆。</p>
+    </div>
+  </div>
+</section>
+
 </div>
 </div>
 
@@ -455,7 +499,7 @@
   <button type="button" id="ch-contents" class="ch-btn">目录</button>
   <div class="ch-mid">
     <button type="button" id="ch-prev" class="ch-arrow" aria-label="上一步"></button>
-    <span id="ch-count">1 / 14</span>
+    <span id="ch-count">1 / 16</span>
     <span id="ch-title"></span>
     <button type="button" id="ch-next" class="ch-arrow" aria-label="下一步"></button>
   </div>
@@ -478,6 +522,8 @@
 <script src="js/s04-room.js"></script>
 <script src="js/s06-topics.js"></script>
 <script src="js/s07-weeks.js"></script>
+<script src="js/s08-rate.js"></script>
+<script src="js/s09-anatomy.js"></script>
 <script src="js/s08-starchess.js"></script>
 <script src="js/s09-popsicle.js"></script>
 <script src="js/s10-teaching.js"></script>
