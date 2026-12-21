@@ -45,9 +45,19 @@ const { OUT, SWEEP, playwright, newestWebKit, serve, watch, state, sweep, checks
   await page.keyboard.press('Escape');
   await page.waitForTimeout(900);
 
+  // slide 8: the crystal ball's shaders compile and the star reacts to a pip
+  await page.evaluate(() => Deck.go(7, 0));
+  await page.waitForTimeout(1500);
+  const want8 = (await page.locator('.s8r .rate-axes li').nth(0).getAttribute('data-score')) === '2' ? 3 : 2;
+  await page.locator('.s8r .rate-axes li').nth(0).locator('.pip').nth(want8 - 1).click();
+  await page.waitForTimeout(300);
+  const r8 = await state(page, 'rate');
+  c.ok('slide 8 draws and takes a score', r8.ready && r8.scores[0] === want8, r8);
+  await page.locator('#rate-reset').click();
+
   // the other WebGL slides: a screenshot each to look at
-  for (const [i, name, wait] of [[3, 's4', 2500], [5, 's6', 2500], [11, 's12', 7600], [12, 's13', 3500], [13, 's14', 500]]) {
-    await page.evaluate(g => Deck.go(g, 0), i);
+  for (const [i, st, name, wait] of [[3, 0, 's4', 2500], [5, 0, 's6', 2500], [7, 0, 's8', 2500], [8, 6, 's9', 3500], [11, 0, 's12', 7600], [12, 0, 's13', 3500], [13, 0, 's14', 500]]) {
+    await page.evaluate(g => Deck.go(g[0], g[1]), [i, st]);
     await page.waitForTimeout(wait);
     await page.screenshot({ path: path.join(OUT, 'webkit-' + name + '.png') });
   }
