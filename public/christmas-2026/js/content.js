@@ -4,7 +4,8 @@
    title 的每一项是标题的一行。
    verses 的每一项是一段歌词；段里的每一项是一页，页里的每一项是一句（每页 2–4 行，太长的句子会自动折成两行）。
    同一段里的几页是连着唱的：页面上方会淡淡地显示上一页的最后一句，下方显示下一页的第一句。段和段之间不显示。
-   副歌的那一页写成 { "refrain": [ … ] }，显示成金色。 */
+   副歌的那一页写成 { "refrain": [ … ] }，显示成金色。
+   中英对照的一句写成 ["中文", "English"]：中文在上，英文小一号在下，算一对。 */
 window.CAROLS = {
   "heading": "圣诞佳音",
   "cover": {
@@ -43,7 +44,7 @@ window.CAROLS = {
       "pieces": [
         {
           "title": "This Is Our Father's World",
-          "zh": ""
+          "zh": "这是天父世界"
         },
         {
           "title": "Sleigh Ride Holiday",
@@ -55,8 +56,8 @@ window.CAROLS = {
     {
       "pieces": [
         {
-          "title": "曲目待定",
-          "zh": ""
+          "title": "Silent Night",
+          "zh": "平安夜"
         }
       ],
       "by": "小朋友丁"
@@ -177,21 +178,63 @@ window.CAROLS = {
     },
     {
       "title": ["This Is Our", "Father's", "World"],
-      "zh": "",
+      "zh": "这是天父世界",
       "by": "小朋友丙",
-      "note": "",
-      "verses": []
+      "note": "中文歌词出自《圣徒诗歌》。",
+      "verses": [
+        [
+          [["这是天父世界，我们侧耳要听，",
+            "This is my Father's world, And to my listening ears"],
+           ["宇宙歌唱，四围响应，星辰作乐同声。",
+            "All nature sings, and round me rings The music of the spheres."]],
+          [["这是天父世界，我心满有安宁，",
+            "This is my Father's world: I rest me in the thought"],
+           ["树木花草，苍天碧海，述说天父全能。",
+            "Of rocks and trees, of skies and seas— His hand the wonders wrought."]]
+        ],
+        [
+          [["这是天父世界，小鸟展翅飞鸣，",
+            "This is my Father's world, The birds their carols raise,"],
+           ["清晨明亮，好花美丽，证明天理精深。",
+            "The morning light, the lily white, Declare their Maker's praise."]],
+          [["这是天父世界，祂爱普及万千，",
+            "This is my Father's world: He shines in all that's fair;"],
+           ["风吹之草将祂表现，天父充满世间。",
+            "In the rustling grass I hear Him pass, He speaks to me everywhere."]]
+        ],
+        [
+          [["这是天父世界，求主叫我不忘，",
+            "This is my Father's world, O let me ne'er forget"],
+           ["罪恶虽然好像得胜，天父却仍掌管。",
+            "That tho' the wrong seems oft so strong, God is the Ruler yet."]],
+          [["这是天父世界，我心不必忧伤，",
+            "This is my Father's world: Why should my heart be sad?"],
+           ["我主作王，天地同唱，歌声充满万方。",
+            "The Lord is King: let the heavens ring! God reigns: let earth be glad!"]]
+        ]
+      ]
     },
     {
       "title": ["Sleigh Ride", "Holiday"],
       "zh": "",
       "by": "小朋友丙",
-      "note": "",
-      "verses": []
+      "note": "歌词：Over the River and Through the Wood",
+      "verses": [
+        [
+          ["Over the river and through the wood,",
+           "To Grandfather's house we go;",
+           "The horse knows the way to carry the sleigh",
+           "Through the white and drifted snow."],
+          ["Over the river and through the wood,",
+           "Oh, how the wind does blow!",
+           "It stings the toes and bites the nose,",
+           "As over the ground we go."]
+        ]
+      ]
     },
     {
-      "title": ["曲目待定"],
-      "zh": "",
+      "title": ["Silent Night"],
+      "zh": "平安夜",
       "by": "小朋友丁",
       "note": "",
       "verses": []
@@ -201,7 +244,52 @@ window.CAROLS = {
       "zh": "",
       "by": "小朋友戊",
       "note": "",
-      "verses": []
+      "verses": [
+        [
+          ["荣耀的圣子，明亮晨星",
+           "你宝座存到永远",
+           "你是真神的真神"],
+          ["宁静的夜里，卑微马槽",
+           "永恒者进入世界",
+           "成为婴孩降生在人间"],
+          { "refrain": ["我拿什么献给你，耶稣 (献给你耶稣)",
+                       "你曾将生命赐予 (将生命赐予)",
+                       "我将我的心献给你",
+                       "求你接受，求你管理"] },
+          { "refrain": ["我拿什么献给你，耶稣 (献给你耶稣)",
+                       "你知道我一无所有 (我一无所有)",
+                       "我将我的心献给你",
+                       "这是我的回应"] }
+        ],
+        [
+          ["亿万的天使，昼夜诵唱",
+           "你尊贵超乎万有",
+           "你的岁月没有穷尽"],
+          ["偏僻的城里，贫穷人家",
+           "全能者披上肉身",
+           "来到人间彰显神的爱"],
+          { "refrain": ["我拿什么献给你，耶稣",
+                       "你曾将生命赐予",
+                       "我将我的心献给你",
+                       "求你接受，求你管理"] },
+          { "refrain": ["我拿什么献给你，耶稣",
+                       "你知道我一无所有",
+                       "我将我的心献给你",
+                       "这是我的回应"] },
+          { "refrain": ["我拿什么献给你，耶稣 (献给你耶稣)",
+                       "你曾将生命赐予 (将生命赐予)",
+                       "我将我的心献给你",
+                       "求你接受，求你管理"] },
+          { "refrain": ["我拿什么献给你，耶稣 (献给你耶稣)",
+                       "你知道我一无所有 (我一无所有)",
+                       "我将我的心献给你",
+                       "这是我的回应"] },
+          { "refrain": ["我将我的心献给你",
+                       "这是我的回应"] },
+          ["荣耀的圣子，明亮晨星",
+           "荣耀的圣子，明亮晨星"]
+        ]
+      ]
     },
     {
       "title": ["O Come,", "All Ye Faithful"],
