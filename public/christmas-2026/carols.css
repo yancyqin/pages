@@ -65,10 +65,10 @@ p, h1, h2, ol { margin: 0; padding: 0; }
 
 /* ---------- 节目单：左右两栏，十字架在中间 ---------- */
 .pg-head { position: absolute; left: 0; right: 0; top: 58px; text-align: center; font: 700 58px/1.2 var(--song); letter-spacing: .3em; text-indent: .3em; }
-.pg-col { position: absolute; top: 196px; width: 600px; list-style: none; counter-reset: n; }
+.pg-col { position: absolute; top: 180px; width: 600px; list-style: none; counter-reset: n; }
 .pg-left { right: 950px; text-align: right; }
 .pg-right { left: 950px; text-align: left; counter-reset: n 4; }
-.pg-col li { counter-increment: n; margin-bottom: 30px; }
+.pg-col li { counter-increment: n; margin-bottom: 24px; }
 .pg-col button { display: block; width: 100%; border: 0; padding: 4px 0; background: none; text-align: inherit; text-shadow: inherit; }
 .pg-col button::before { content: counter(n, decimal-leading-zero); display: block; font: 600 18px/1.2 var(--serif); letter-spacing: .2em; color: var(--gold); opacity: .85; margin-bottom: 4px; }
 .pg-title { display: block; font: 600 36px/1.22 var(--serif); }
@@ -104,7 +104,13 @@ p, h1, h2, ol { margin: 0; padding: 0; }
 .near.rf { color: rgba(255, 219, 152, .56); }
 .near.up { margin-bottom: .8em; -webkit-mask-image: linear-gradient(to top, #000 30%, rgba(0, 0, 0, .5)); mask-image: linear-gradient(to top, #000 30%, rgba(0, 0, 0, .5)); }
 .near.down { margin-top: .8em; -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, .5)); mask-image: linear-gradient(to bottom, #000 30%, rgba(0, 0, 0, .5)); }
-.slide.t-lyrics.on .near { animation: fade .3s ease-out both; }      /* 立刻出现：翻早了，大家还能看到正在唱的那一句 */
+.slide.t-lyrics.on .near { animation: fade .3s ease-out both; }
+/* 中英对照：中文在上，英文小一号在下，算一对；两对之间空开一点 */
+.bi > .zh, .bi > .en { display: block; }
+.lyr p.bi .en { font-size: .58em; line-height: 1.25; margin-top: .06em; color: var(--cream); white-space: nowrap; }
+.lyr p.bi + p.bi { margin-top: .42em; }
+.lyr.bi .near { height: auto; min-height: 2.27em; }                 /* 衔接的也是一对：两行；没有时也占着位置 */
+.near.bi .en { font-size: .85em; line-height: 1.25; }      /* 立刻出现：翻早了，大家还能看到正在唱的那一句 */
 .lyr .probe { position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap; font-size: 100px; }
 .slide.t-lyrics.on .lyr p { animation: line-in .24s var(--ease) calc(var(--i) * 28ms) both; }
 @keyframes line-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

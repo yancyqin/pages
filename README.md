@@ -31,10 +31,10 @@ python3 -m http.server 8000 --directory public
 
 ## 圣诞佳音
 
-`public/christmas-2026/` 是圣诞音乐会的歌本：封面、节目单和五首颂歌的歌词，共 52 页。双击 `index.html` 就能打开，不用联网。
+`public/christmas-2026/` 是圣诞音乐会的歌本：封面、节目单和九首歌的歌词，共 76 页。双击 `index.html` 就能打开，不用联网。
 
 - 方向键、空格或点画面翻页，Shift + ← → 换歌。按 1 2 3 全场固定雪、金尘或星光，按 0 回到每首歌各自的风格。E 调特效强弱，T 打开目录，F 全屏。
-- 歌词在 `js/content.js`，按段写，每页 2–4 行。同一段里相邻的两页，上下会淡淡显示衔接的那一句。副歌的那页写成 `{ "refrain": [ … ] }`，显示成金色。
+- 歌词在 `js/content.js`，按段写，每页 2–4 行。同一段里相邻的两页，上下会淡淡显示衔接的那一句。副歌的那页写成 `{ "refrain": [ … ] }`，显示成金色。中英对照的一句写成 `["中文", "English"]`，中文在上、英文小一号在下；这样的歌每页 1–2 对，英文不折行，放不下就整首歌一起缩小。
 - 每首歌的粒子风格和底部的淡画在 `js/looks.js` 里设置。淡画的原图是 Codex 生成的黑底白画，放在 `tools/christmas-2026/art-src/`，不发布到网站。改了原图后运行 `python3 tools/christmas-2026/make_art.py tools/christmas-2026/art-src`。
 
 ### 私有信息

@@ -34,6 +34,14 @@
   function norm(s) { return s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, ""); }
 
   /* ---------- 生成页面 ---------- */
+  /* 一句歌词：普通的一句是文字；中英对照的一句是 ["中文", "English"]，中文在上、英文小一号在下 */
+  function lineEl(tag, cls, line) {
+    if (!Array.isArray(line)) return el(tag, cls, line);
+    var e = el(tag, (cls ? cls + " " : "") + "bi");
+    e.appendChild(el("span", "zh", line[0]));
+    e.appendChild(el("span", "en", line[1]));
+    return e;
+  }
   function page(type, title) {
     var s = el("section", "slide t-" + type);
     s.setAttribute("aria-hidden", "true");
@@ -105,7 +113,7 @@
     var verses = (song.verses || (song.pages || []).map(function (pg) { return [pg]; })).map(function (pages) {
       return pages.map(function (pg) { return pg.refrain ? { lines: pg.refrain, rf: true } : { lines: pg, rf: false }; });
     });
-    var lyr = [];
+    var lyr = [], bi = verses.some(function (pages) { return pages.some(function (pg) { return pg.lines.some(Array.isArray); }); });
     verses.forEach(function (pages, v) {
       pages.forEach(function (pg, k) {
         var info = page("lyrics", name);
@@ -113,10 +121,10 @@
         var before = pages[k - 1], after = pages[k + 1];
         info.up = before ? before.lines[before.lines.length - 1] : "";
         info.down = after ? after.lines[0] : "";
-        var q = info.node, block = el("div", "lyr" + (pg.rf ? " rf" : ""));
-        block.appendChild(el("div", "near up" + (before && before.rf ? " rf" : ""), info.up));
-        pg.lines.forEach(function (line, r) { block.appendChild(el("p", "", line)).style.setProperty("--i", r); });
-        block.appendChild(el("div", "near down" + (after && after.rf ? " rf" : ""), info.down));
+        var q = info.node, block = el("div", "lyr" + (pg.rf ? " rf" : "") + (bi ? " bi" : ""));
+        block.appendChild(lineEl("div", "near up" + (before && before.rf ? " rf" : ""), info.up));
+        pg.lines.forEach(function (line, r) { block.appendChild(lineEl("p", "", line)).style.setProperty("--i", r); });
+        block.appendChild(lineEl("div", "near down" + (after && after.rf ? " rf" : ""), info.down));
         q.appendChild(block);
         var foot = el("div", "foot");
         foot.appendChild(el("span", "ft-title", name));
@@ -136,23 +144,33 @@
 
   /* ---------- 歌词字号：同一首歌每页一样大；太长的句子自动对半换行，不再缩小 ---------- */
   var MAXW = 1440, MAXH = 712, LINE = 1.2, BIG = 104, WRAP = 80, NEAR = 1.1;   // NEAR：上下各一行衔接字占的高度（以正文字号为 1）
+  var EN = 0.58;                       // 中英对照时英文的字号（以中文为 1），和 carols.css 里 .lyr p.bi .en 一致
   function fitLyrics(blocks) {
     if (!blocks.length) return;
     var probe = el("p", "probe");
     blocks[0].appendChild(probe);
     var size = BIG;
+    function width(text) { probe.textContent = text; return probe.offsetWidth; }   // 100px 字号下的宽度
     blocks.forEach(function (b) {
-      var widths = [];
+      var widths = [], english = [], bi = b.classList.contains("bi");
       for (var k = 0; k < b.children.length; k++) {
-        if (b.children[k] === probe || b.children[k].tagName !== "P") continue;
-        probe.textContent = b.children[k].textContent;
-        widths.push(probe.offsetWidth);                           // 100px 字号下的宽度
+        var c = b.children[k];
+        if (c === probe || c.tagName !== "P") continue;
+        if (c.classList.contains("bi")) { widths.push(width(c.children[0].textContent)); english.push(width(c.children[1].textContent) * EN); }
+        else widths.push(width(c.textContent));
       }
       var widest = Math.max.apply(null, widths);
       var s = Math.min(BIG, Math.max(WRAP, MAXW / widest * 100));
+      /* 英文那一行不折行：放不下就整首歌一起缩小 */
+      english.forEach(function (w) { s = Math.min(s, MAXW / w * 100 * 0.98); });
       var rows = 0;
       widths.forEach(function (w) { rows += Math.max(1, Math.ceil(w * s / 100 / MAXW)); });
-      size = Math.min(size, s, MAXH / (rows * LINE + NEAR * 2));
+      if (rows > 4) {                                                       // 折行后超过 4 行：不折了，整首歌一起缩小
+        s = Math.min(s, MAXW / widest * 100 * 0.98);
+        rows = widths.length;
+      }
+      rows += english.length * (EN * 1.25 / LINE + 0.4);                     // 英文一行 + 两对之间的空隙
+      size = Math.min(size, s, MAXH / (rows * LINE + NEAR * 2 * (bi ? 2 : 1)));
     });
     probe.remove();
     size = Math.floor(size);

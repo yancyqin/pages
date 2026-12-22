@@ -71,11 +71,22 @@ const overflow = () => {
   const lyr = cur.node.querySelector('.lyr');
   if (lyr && (lyr.scrollHeight > lyr.clientHeight + 1 || lyr.scrollWidth > lyr.clientWidth + 1)) bad.push('歌词超出: ' + lyr.scrollWidth + 'x' + lyr.scrollHeight);
   if (lyr) {
-    // 每页 2–4 行（折成两行的长句算两行）
     const lh = parseFloat(getComputedStyle(lyr).lineHeight);
-    let rows = 0;
-    lyr.querySelectorAll('p').forEach(p => { rows += Math.round(p.offsetHeight / lh); });
-    if (rows < 2 || rows > 4) bad.push('歌词有 ' + rows + ' 行');
+    if (lyr.classList.contains('bi')) {
+      // 中英对照：每页 1–2 对；每对的中文、英文各占一行，都不折行
+      const pairs = lyr.querySelectorAll('p.bi');
+      if (pairs.length < 1 || pairs.length > 2 || pairs.length !== lyr.querySelectorAll('p').length) bad.push('中英对照有 ' + pairs.length + ' 对');
+      pairs.forEach(p => {
+        const zh = p.querySelector('.zh'), en = p.querySelector('.en');
+        if (zh.offsetHeight > lh * 1.1) bad.push('中文折行: ' + zh.textContent.slice(0, 12));
+        if (en.offsetHeight > parseFloat(getComputedStyle(en).lineHeight) * 1.1 || en.scrollWidth > lyr.clientWidth + 1) bad.push('英文折行或太宽: ' + en.textContent.slice(0, 20));
+      });
+    } else {
+      // 每页 2–4 行（折成两行的长句算两行）
+      let rows = 0;
+      lyr.querySelectorAll('p').forEach(p => { rows += Math.round(p.offsetHeight / lh); });
+      if (rows < 2 || rows > 4) bad.push('歌词有 ' + rows + ' 行');
+    }
     // 上下的衔接字：只在同一段里才有，而且就是相邻那一页挨着的那一句；上面的不碰十字架，下面的不碰页脚
     const stage = document.querySelector('#stage').getBoundingClientRect(), k = stage.height / 900, i = Deck.cur;
     const same = j => { const o = Deck.slides[j]; return o && o.type === 'lyrics' && o.song === cur.song && o.verse === cur.verse ? o.node.querySelectorAll('.lyr p') : null; };

@@ -9,7 +9,7 @@ window.LOOKS = {
     "O Come, O Come Emmanuel":       { fx: "star", art: "emmanuel" },   // 夜里的伯利恒和一颗星
     "This Is Our Father's World":    { fx: "gold", art: "world" },      // 群山、松林、湖
     "Sleigh Ride Holiday":           { fx: "snow", art: "sleigh" },     // 雪地里的马拉雪橇
-    "曲目待定":                       { fx: "star", art: "bells" },      // 冬青、铃铛、蜡烛
+    "Silent Night":                  { fx: "star", art: "bells" },      // 冬青、铃铛、蜡烛
     "我拿什么献给你":                  { fx: "gold", art: "gift" },       // 带着礼物的三位博士
     "O Come, All Ye Faithful":       { fx: "snow", art: "faithful" },   // 马槽和前来的人
     "Angels We Have Heard on High":  { fx: "star", art: "angels" },     // 山坡上的牧羊人和天使
