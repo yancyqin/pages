@@ -237,7 +237,24 @@ window.CAROLS = {
       "zh": "平安夜",
       "by": "小朋友丁",
       "note": "",
-      "verses": []
+      "verses": [
+        [
+          ["Silent night, holy night",
+           "All is calm, all is bright",
+           "'Round yon virgin mother and child",
+           "Holy infant so tender and mild"],
+          ["Sleep in heavenly peace",
+           "Sleep in heavenly peace"]
+        ],
+        [
+          ["Silent night, holy night",
+           "All is calm, all is bright",
+           "'Round yon virgin mother and child",
+           "Holy infant so tender and mild"],
+          ["Sleep in heavenly peace",
+           "Sleep in heavenly peace"]
+        ]
+      ]
     },
     {
       "title": ["我拿什么", "献给你"],
