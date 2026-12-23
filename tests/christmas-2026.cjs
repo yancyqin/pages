@@ -39,7 +39,7 @@ async function open(browser, size, query, hash) {
 // 页面上显示的封面信息、节目单的表演者、每首歌标题页的表演者
 const shownInfo = () => ({
   church: (document.querySelector('.t-cover .cv-church') || {}).textContent || '',
-  cover: [...document.querySelectorAll('.t-cover .cv-info p')].map(p => p.textContent),
+  cover: [...document.querySelectorAll('.t-cover .cv-info p:not(.cv-church)')].map(p => p.textContent),
   program: [...document.querySelectorAll('.pg-by')].map(e => e.textContent),
   songs: [...document.querySelectorAll('.t-intro .in-by')].map(e => e.textContent)
 });
@@ -71,13 +71,16 @@ const overflow = () => {
     return r.left >= s.left - pad && r.right <= s.right + pad && r.top >= s.top - pad && r.bottom <= s.bottom + pad;
   };
   cur.node.querySelectorAll('h1, h2, p, li, .pg-col button, .near').forEach(el => { if (el.offsetWidth && !fits(el, 1)) bad.push(el.className + ': ' + el.textContent.slice(0, 30)); });
-  // 封面最上面的教会名：一行，不碰十字架
+  // 封面的教会名：紧跟在 Sing-along 那行下面，一行
   const church = cur.node.querySelector('.cv-church');
   if (church) {
-    const st = document.querySelector('#stage').getBoundingClientRect(), r = church.getBoundingClientRect();
-    if ((r.bottom - st.top) / (st.height / 900) > 134) bad.push('教会名碰到十字架');
-    if (r.height > parseFloat(getComputedStyle(church).lineHeight) * 1.5) bad.push('教会名折行');
+    if (!church.previousElementSibling || !church.previousElementSibling.classList.contains('cv-tag')) bad.push('教会名不在 Sing-along 下面');
+    if (church.getBoundingClientRect().height > parseFloat(getComputedStyle(church).lineHeight) * 1.5) bad.push('教会名折行');
   }
+  // 节目单：歌名一行，两栏不碰大标题
+  cur.node.querySelectorAll('.pg-title').forEach(t => { if (t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight) * 1.1 || t.scrollWidth > t.clientWidth + 1) bad.push('节目单歌名折行或太宽: ' + t.textContent.slice(0, 20)); });
+  const head = cur.node.querySelector('.pg-head');
+  if (head) cur.node.querySelectorAll('.pg-col li:first-child').forEach(li => { if (li.getBoundingClientRect().top < head.getBoundingClientRect().bottom) bad.push('节目单碰到大标题'); });
   const lyr = cur.node.querySelector('.lyr');
   if (lyr && (lyr.scrollHeight > lyr.clientHeight + 1 || lyr.scrollWidth > lyr.clientWidth + 1)) bad.push('歌词超出: ' + lyr.scrollWidth + 'x' + lyr.scrollHeight);
   if (lyr) {

@@ -57,14 +57,17 @@
 
   function buildCover(c) {
     var p = page("cover", c.titles[0]).node;
-    if (c.church) p.appendChild(el("p", "cv-church", c.church));
     p.appendChild(el("h1", "cv-zh shine", c.titles[0]));
     var en = el("p", "cv-en");
     (c.titles[1] || "").split(" ").forEach(function (w, r) { en.appendChild(el("span", "shine", w + " ")).style.setProperty("--i", r); });
     p.appendChild(en);
     var box = el("div", "cv-info");
     c.lines.forEach(function (line, k) {
-      if (k === 0) { box.appendChild(el("p", "cv-tag", line)); return; }
+      if (k === 0) {
+        box.appendChild(el("p", "cv-tag", line));
+        if (c.church) box.appendChild(el("p", "cv-church", c.church));   // 教会的名字在 Sing-along 那行下面
+        return;
+      }
       if (k === c.lines.length - 1 && c.lines.length > 2) { box.appendChild(el("p", "cv-welcome", line)); return; }
       var row = el("p", "cv-row");
       line.split(/\s{2,}/).forEach(function (part) { row.appendChild(el("span", "", part)); });
@@ -80,6 +83,7 @@
     var half = Math.ceil(data.program.length / 2);
     var cols = [el("ol", "pg-col pg-left"), el("ol", "pg-col pg-right")];
     cols[1].start = half + 1;
+    cols[1].style.counterReset = "n " + half;   // 右栏的编号接着左栏
     data.program.forEach(function (item, k) {
       var li = el("li"), b = el("button");
       b.type = "button";

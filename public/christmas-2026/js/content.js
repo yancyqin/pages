@@ -1,7 +1,8 @@
 /* 2026 圣诞佳音：节目和歌词。改内容只改这个文件。
    这个文件是公开的：封面上的主持人、地点、时间和每个节目的表演者都是示例。
    真实的那几项加密后放在 js/sealed.js，带着钥匙的链接打开时才会换上（见仓库 README）。
-   cover.church 是封面最上面那一行（教会的名字）；titles 的每一项是标题的一行。
+   cover.church 是教会的名字，显示在 Sing-along and Potluck 那行下面；titles 的每一项是标题的一行。
+   program 是节目单，一首歌一项，和 songs 的顺序一样。
    verses 的每一项是一段歌词；段里的每一项是一页，页里的每一项是一句（每页 2–4 行，太长的句子会自动折成两行）。
    同一段里的几页是连着唱的：页面下方会淡淡地显示下一页的第一句。段和段之间不显示。
    副歌的那一页写成 { "refrain": [ … ] }，显示成金色。
@@ -47,9 +48,14 @@ window.CAROLS = {
         {
           "title": "This Is Our Father's World",
           "zh": "这是天父世界"
-        },
+        }
+      ],
+      "by": "小朋友丙"
+    },
+    {
+      "pieces": [
         {
-          "title": "Sleigh Ride Holiday",
+          "title": "Over the River and Through the Wood",
           "zh": ""
         }
       ],
@@ -217,10 +223,9 @@ window.CAROLS = {
       ]
     },
     {
-      "title": ["Sleigh Ride", "Holiday"],
+      "title": ["Over the River", "and Through the Wood"],
       "zh": "",
       "by": "小朋友丙",
-      "note": "歌词：Over the River and Through the Wood",
       "verses": [
         [
           [["Over the river and through the wood,", "过小河，穿树林"],
