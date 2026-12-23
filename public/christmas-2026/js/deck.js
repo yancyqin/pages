@@ -34,12 +34,15 @@
   function norm(s) { return s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, ""); }
 
   /* ---------- 生成页面 ---------- */
-  /* 一句歌词：普通的一句是文字；中英对照的一句是 ["中文", "English"]，中文在上、英文小一号在下 */
+  /* 一句歌词：普通的一句是文字；对照的一句是 [唱的那句, 对照]，唱的那句照常大小，对照小一号在下面。
+     对照是中文（英文歌的中文翻译）时再小一点、淡一点，class 多一个 zh */
+  var CJK = /[\u3400-\u9fff]/;
+  function sung(line) { return Array.isArray(line) ? line[0] : line; }
   function lineEl(tag, cls, line) {
     if (!Array.isArray(line)) return el(tag, cls, line);
     var e = el(tag, (cls ? cls + " " : "") + "bi");
-    e.appendChild(el("span", "zh", line[0]));
-    e.appendChild(el("span", "en", line[1]));
+    e.appendChild(el("span", "main", line[0]));
+    e.appendChild(el("span", "sub" + (CJK.test(line[1]) ? " zh" : ""), line[1]));
     return e;
   }
   function page(type, title) {
@@ -54,6 +57,7 @@
 
   function buildCover(c) {
     var p = page("cover", c.titles[0]).node;
+    if (c.church) p.appendChild(el("p", "cv-church", c.church));
     p.appendChild(el("h1", "cv-zh shine", c.titles[0]));
     var en = el("p", "cv-en");
     (c.titles[1] || "").split(" ").forEach(function (w, r) { en.appendChild(el("span", "shine", w + " ")).style.setProperty("--i", r); });
@@ -109,7 +113,7 @@
     p.appendChild(box);
 
     /* 歌词：一段（verse）分成几页。同一段里相邻的两页是连着唱的，
-       所以页面上方淡淡地放上一页的最后一句，下方放下一页的第一句；段和段之间不放。 */
+       所以页面下方淡淡地放下一页的第一句（只放唱的那句，不放对照）；段和段之间不放。 */
     var verses = (song.verses || (song.pages || []).map(function (pg) { return [pg]; })).map(function (pages) {
       return pages.map(function (pg) { return pg.refrain ? { lines: pg.refrain, rf: true } : { lines: pg, rf: false }; });
     });
@@ -118,13 +122,11 @@
       pages.forEach(function (pg, k) {
         var info = page("lyrics", name);
         info.song = n; info.verse = v; info.refrain = pg.rf;
-        var before = pages[k - 1], after = pages[k + 1];
-        info.up = before ? before.lines[before.lines.length - 1] : "";
-        info.down = after ? after.lines[0] : "";
+        var after = pages[k + 1];
+        info.down = after ? sung(after.lines[0]) : "";
         var q = info.node, block = el("div", "lyr" + (pg.rf ? " rf" : "") + (bi ? " bi" : ""));
-        block.appendChild(lineEl("div", "near up" + (before && before.rf ? " rf" : ""), info.up));
         pg.lines.forEach(function (line, r) { block.appendChild(lineEl("p", "", line)).style.setProperty("--i", r); });
-        block.appendChild(lineEl("div", "near down" + (after && after.rf ? " rf" : ""), info.down));
+        block.appendChild(el("div", "near down" + (after && after.rf ? " rf" : ""), info.down));
         q.appendChild(block);
         var foot = el("div", "foot");
         foot.appendChild(el("span", "ft-title", name));
@@ -143,8 +145,9 @@
   }
 
   /* ---------- 歌词字号：同一首歌每页一样大；太长的句子自动对半换行，不再缩小 ---------- */
-  var MAXW = 1440, MAXH = 712, LINE = 1.2, BIG = 104, WRAP = 80, NEAR = 1.1;   // NEAR：上下各一行衔接字占的高度（以正文字号为 1）
-  var EN = 0.58;                       // 中英对照时英文的字号（以中文为 1），和 carols.css 里 .lyr p.bi .en 一致
+  var MAXW = 1440, MAXH = 712, LINE = 1.2, BIG = 104, WRAP = 80, NEAR = 1.1;   // NEAR：下方一行衔接字占的高度（以正文字号为 1）
+  /* 对照那一行的字号（以唱的那句为 1）、行高、和上一句的距离，两对之间的空隙；和 carols.css 里 .lyr p.bi 那几条一致 */
+  var SUB = { en: 0.58, zh: 0.5 }, SUBLINE = 1.25, SUBTOP = 0.06, GAP = 0.42;
   function fitLyrics(blocks) {
     if (!blocks.length) return;
     var probe = el("p", "probe");
@@ -152,25 +155,29 @@
     var size = BIG;
     function width(text) { probe.textContent = text; return probe.offsetWidth; }   // 100px 字号下的宽度
     blocks.forEach(function (b) {
-      var widths = [], english = [], bi = b.classList.contains("bi");
+      var widths = [], subs = [];
       for (var k = 0; k < b.children.length; k++) {
         var c = b.children[k];
         if (c === probe || c.tagName !== "P") continue;
-        if (c.classList.contains("bi")) { widths.push(width(c.children[0].textContent)); english.push(width(c.children[1].textContent) * EN); }
-        else widths.push(width(c.textContent));
+        if (c.classList.contains("bi")) {
+          var r = c.children[1].classList.contains("zh") ? SUB.zh : SUB.en;
+          widths.push(width(c.children[0].textContent));
+          subs.push({ w: width(c.children[1].textContent) * r, r: r });
+        } else widths.push(width(c.textContent));
       }
       var widest = Math.max.apply(null, widths);
       var s = Math.min(BIG, Math.max(WRAP, MAXW / widest * 100));
-      /* 英文那一行不折行：放不下就整首歌一起缩小 */
-      english.forEach(function (w) { s = Math.min(s, MAXW / w * 100 * 0.98); });
+      /* 对照那一行不折行：放不下就整首歌一起缩小 */
+      subs.forEach(function (x) { s = Math.min(s, MAXW / x.w * 100 * 0.98); });
       var rows = 0;
       widths.forEach(function (w) { rows += Math.max(1, Math.ceil(w * s / 100 / MAXW)); });
       if (rows > 4) {                                                       // 折行后超过 4 行：不折了，整首歌一起缩小
         s = Math.min(s, MAXW / widest * 100 * 0.98);
         rows = widths.length;
       }
-      rows += english.length * (EN * 1.25 / LINE + 0.4);                     // 英文一行 + 两对之间的空隙
-      size = Math.min(size, s, MAXH / (rows * LINE + NEAR * 2 * (bi ? 2 : 1)));
+      var h = rows * LINE + NEAR;                                           // 以字号为 1 的总高度
+      subs.forEach(function (x, n) { h += x.r * SUBLINE + SUBTOP + (n ? GAP : 0); });
+      size = Math.min(size, s, MAXH / h);
     });
     probe.remove();
     size = Math.floor(size);
