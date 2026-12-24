@@ -71,6 +71,7 @@
       if (k === c.lines.length - 1 && c.lines.length > 2) { box.appendChild(el("p", "cv-welcome", line)); return; }
       var row = el("p", "cv-row");
       line.split(/\s{2,}/).forEach(function (part) { row.appendChild(el("span", "", part)); });
+      if (k === 1 && c.emcee) row.appendChild(el("span", "cv-emcee", c.emcee));   // 主持人接在 Host、Director 那一行后面
       box.appendChild(row);
     });
     p.appendChild(box);
@@ -80,6 +81,7 @@
     var info = page("program", "节目单");
     var p = info.node;
     p.appendChild(el("h2", "pg-head", data.heading));
+    if (data.cover.emcee) p.appendChild(el("p", "pg-emcee", data.cover.emcee));   // 大标题下面写主持人
     var half = Math.ceil(data.program.length / 2);
     var cols = [el("ol", "pg-col pg-left"), el("ol", "pg-col pg-right")];
     cols[1].start = half + 1;

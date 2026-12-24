@@ -39,7 +39,8 @@ async function open(browser, size, query, hash) {
 // 页面上显示的封面信息、节目单的表演者、每首歌标题页的表演者
 const shownInfo = () => ({
   church: (document.querySelector('.t-cover .cv-church') || {}).textContent || '',
-  cover: [...document.querySelectorAll('.t-cover .cv-info p:not(.cv-church)')].map(p => p.textContent),
+  cover: [...document.querySelectorAll('.t-cover .cv-info p:not(.cv-church)')].map(p => [...p.childNodes].filter(n => !(n.classList && n.classList.contains('cv-emcee'))).map(n => n.textContent).join('')),
+  emcee: [...document.querySelectorAll('.t-cover .cv-emcee, .t-program .pg-emcee')].map(e => e.textContent),
   program: [...document.querySelectorAll('.pg-by')].map(e => e.textContent),
   songs: [...document.querySelectorAll('.t-intro .in-by')].map(e => e.textContent)
 });
@@ -52,6 +53,7 @@ function expectedInfo(overlay) {
   return {
     church: c.cover.church || '',
     cover: lines.map(l => l.split(/\s{2,}/).join('')),
+    emcee: c.cover.emcee ? [0, 0].map(() => (o.cover && o.cover.emcee) || c.cover.emcee) : [],   // 封面一次，节目单一次
     program: c.program.map((p, i) => (o.program && o.program[i].by) || p.by),
     songs: c.songs.map((s, i) => (o.songs && o.songs[i].by) || s.by)
   };
@@ -76,6 +78,15 @@ const overflow = () => {
   if (church) {
     if (!church.previousElementSibling || !church.previousElementSibling.classList.contains('cv-tag')) bad.push('教会名不在 Sing-along 下面');
     if (church.getBoundingClientRect().height > parseFloat(getComputedStyle(church).lineHeight) * 1.5) bad.push('教会名折行');
+  }
+  // 封面的 Host、Director、主持人那一行不折行
+  cur.node.querySelectorAll('.cv-row').forEach(r => { if (r.offsetHeight > parseFloat(getComputedStyle(r).lineHeight) * 1.5) bad.push('封面一行折行: ' + r.textContent.slice(0, 20)); });
+  // 节目单的主持人：在大标题下面，不碰两栏
+  const emcee = cur.node.querySelector('.pg-emcee'), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  if (emcee) {
+    const e = emcee.getBoundingClientRect();
+    if (e.top < cur.node.querySelector('.pg-head').getBoundingClientRect().bottom) bad.push('主持人碰到大标题');
+    cur.node.querySelectorAll('.pg-col li').forEach(li => { if (hit(e, li.getBoundingClientRect())) bad.push('主持人碰到节目: ' + li.textContent.slice(0, 20)); });
   }
   // 节目单：歌名一行，两栏不碰大标题
   cur.node.querySelectorAll('.pg-title').forEach(t => { if (t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight) * 1.1 || t.scrollWidth > t.clientWidth + 1) bad.push('节目单歌名折行或太宽: ' + t.textContent.slice(0, 20)); });
