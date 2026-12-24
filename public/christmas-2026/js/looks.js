@@ -6,7 +6,7 @@ window.LOOKS = {
   pages: { cover: "snow", program: "gold", ending: "snow" },
   songs: {
     "Hark! The Herald Angels Sing":  { fx: "snow", art: "hark" },       // 吹号的天使
-    "O Come, O Come Emmanuel":       { fx: "star", art: "emmanuel" },   // 夜里的伯利恒和一颗星
+    "O Come, O Come Emmanuel":       { fx: "star", art: "emmanuel" },   // 夜里的伯利恒
     "This Is Our Father's World":    { fx: "gold", art: "world" },      // 群山、松林、湖
     "Over the River and Through the Wood": { fx: "snow", art: "sleigh" }, // 雪地里的马拉雪橇
     "Silent Night":                  { fx: "star", art: "bells" },      // 冬青、铃铛、蜡烛
