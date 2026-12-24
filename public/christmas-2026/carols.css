@@ -67,6 +67,8 @@ p, h1, h2, ol { margin: 0; padding: 0; }
 
 /* ---------- 节目单：左右两栏，十字架在中间 ---------- */
 .pg-head { position: absolute; left: 0; right: 0; top: 58px; text-align: center; font: 700 58px/1.2 var(--song); letter-spacing: .3em; text-indent: .3em; }
+/* 主持人：大标题下面一行，落在两栏中间的空当里 */
+.pg-emcee { position: absolute; left: 0; right: 0; top: 140px; width: fit-content; margin: 0 auto; font: 600 24px/1.2 var(--song); letter-spacing: .12em; text-indent: .12em; color: var(--gold); white-space: nowrap; }
 /* 两栏夹着十字架，左栏 5 首、右栏 4 首，各自上下居中 */
 .pg-col { position: absolute; top: 150px; bottom: 34px; width: 620px; margin: 0; padding: 0; list-style: none; counter-reset: n; display: flex; flex-direction: column; justify-content: center; }
 .pg-left { right: 945px; text-align: right; }
@@ -81,6 +83,7 @@ p, h1, h2, ol { margin: 0; padding: 0; }
 .pg-col button:hover .pg-title, .pg-col button:focus-visible .pg-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .pg-col button:focus { outline: none; }
 .slide.t-program.on .pg-head { animation: rise .7s var(--ease) both; }
+.slide.t-program.on .pg-emcee { animation: rise .7s var(--ease) .08s both; }
 .slide.t-program.on .pg-col li { animation: rise .55s var(--ease) calc(.12s + var(--i) * .05s) both; }
 
 /* ---------- 每首歌的标题页 ---------- */

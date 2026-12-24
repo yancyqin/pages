@@ -2,6 +2,7 @@
    这个文件是公开的：封面上的主持人、地点、时间和每个节目的表演者都是示例。
    真实的那几项加密后放在 js/sealed.js，带着钥匙的链接打开时才会换上（见仓库 README）。
    cover.church 是教会的名字，显示在 Sing-along and Potluck 那行下面；titles 的每一项是标题的一行。
+   cover.emcee 是主持人，显示在封面 Host、Director 那一行的最后，也显示在节目单的大标题下面。
    program 是节目单，一首歌一项，和 songs 的顺序一样。
    verses 的每一项是一段歌词；段里的每一项是一页，页里的每一项是一句（每页 2–4 行，太长的句子会自动折成两行）。
    同一段里的几页是连着唱的：页面下方会淡淡地显示下一页的第一句。段和段之间不显示。
@@ -12,6 +13,7 @@ window.CAROLS = {
   "heading": "圣诞佳音",
   "cover": {
     "church": "尔湾新人之家教会",
+    "emcee": "主持人：示例主持人",
     "titles": [
       "圣诞佳音",
       "Christmas Carols"
