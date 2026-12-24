@@ -1,5 +1,6 @@
 // 圣诞佳音（public/christmas-2026/）的检查：每一页都能翻到、没有报错、文字不出框；歌词每页 2–4 行，
-// 上下的衔接字和相邻的页对得上；公开版只显示示例信息，钥匙不对也一样。截图在 tests/out/christmas-2026/。
+// 下方的衔接字和下一页对得上；英文歌每一句都有中文翻译，同一句的翻译处处一样；
+// 公开版只显示示例信息，钥匙不对也一样。截图在 tests/out/christmas-2026/。
 // 用 Chrome 直接打开 index.html（file://），和双击打开一样。
 //
 //   node tests/christmas-2026.cjs                         全部检查 + 每首歌截标题页和几页歌词
@@ -37,7 +38,8 @@ async function open(browser, size, query, hash) {
 
 // 页面上显示的封面信息、节目单的表演者、每首歌标题页的表演者
 const shownInfo = () => ({
-  cover: [...document.querySelectorAll('.t-cover .cv-info p')].map(p => p.textContent),
+  church: (document.querySelector('.t-cover .cv-church') || {}).textContent || '',
+  cover: [...document.querySelectorAll('.t-cover .cv-info p:not(.cv-church)')].map(p => p.textContent),
   program: [...document.querySelectorAll('.pg-by')].map(e => e.textContent),
   songs: [...document.querySelectorAll('.t-intro .in-by')].map(e => e.textContent)
 });
@@ -48,6 +50,7 @@ function expectedInfo(overlay) {
   const c = window.CAROLS, o = overlay || {};
   const lines = (o.cover && o.cover.lines) || c.cover.lines;
   return {
+    church: c.cover.church || '',
     cover: lines.map(l => l.split(/\s{2,}/).join('')),
     program: c.program.map((p, i) => (o.program && o.program[i].by) || p.by),
     songs: c.songs.map((s, i) => (o.songs && o.songs[i].by) || s.by)
@@ -68,35 +71,49 @@ const overflow = () => {
     return r.left >= s.left - pad && r.right <= s.right + pad && r.top >= s.top - pad && r.bottom <= s.bottom + pad;
   };
   cur.node.querySelectorAll('h1, h2, p, li, .pg-col button, .near').forEach(el => { if (el.offsetWidth && !fits(el, 1)) bad.push(el.className + ': ' + el.textContent.slice(0, 30)); });
+  // 封面的教会名：紧跟在 Sing-along 那行下面，一行
+  const church = cur.node.querySelector('.cv-church');
+  if (church) {
+    if (!church.previousElementSibling || !church.previousElementSibling.classList.contains('cv-tag')) bad.push('教会名不在 Sing-along 下面');
+    if (church.getBoundingClientRect().height > parseFloat(getComputedStyle(church).lineHeight) * 1.5) bad.push('教会名折行');
+  }
+  // 节目单：歌名一行，两栏不碰大标题
+  cur.node.querySelectorAll('.pg-title').forEach(t => { if (t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight) * 1.1 || t.scrollWidth > t.clientWidth + 1) bad.push('节目单歌名折行或太宽: ' + t.textContent.slice(0, 20)); });
+  const head = cur.node.querySelector('.pg-head');
+  if (head) cur.node.querySelectorAll('.pg-col li:first-child').forEach(li => { if (li.getBoundingClientRect().top < head.getBoundingClientRect().bottom) bad.push('节目单碰到大标题'); });
   const lyr = cur.node.querySelector('.lyr');
   if (lyr && (lyr.scrollHeight > lyr.clientHeight + 1 || lyr.scrollWidth > lyr.clientWidth + 1)) bad.push('歌词超出: ' + lyr.scrollWidth + 'x' + lyr.scrollHeight);
   if (lyr) {
     const lh = parseFloat(getComputedStyle(lyr).lineHeight);
     if (lyr.classList.contains('bi')) {
-      // 中英对照：每页 1–2 对；每对的中文、英文各占一行，都不折行
+      // 对照：每页 1–4 对，唱的那句一共 1–4 行；对照那一行不折行；唱的那句是中文时也不折行
       const pairs = lyr.querySelectorAll('p.bi');
-      if (pairs.length < 1 || pairs.length > 2 || pairs.length !== lyr.querySelectorAll('p').length) bad.push('中英对照有 ' + pairs.length + ' 对');
+      if (pairs.length < 1 || pairs.length > 4 || pairs.length !== lyr.querySelectorAll('p').length) bad.push('对照有 ' + pairs.length + ' 对');
+      let rows = 0;
       pairs.forEach(p => {
-        const zh = p.querySelector('.zh'), en = p.querySelector('.en');
-        if (zh.offsetHeight > lh * 1.1) bad.push('中文折行: ' + zh.textContent.slice(0, 12));
-        if (en.offsetHeight > parseFloat(getComputedStyle(en).lineHeight) * 1.1 || en.scrollWidth > lyr.clientWidth + 1) bad.push('英文折行或太宽: ' + en.textContent.slice(0, 20));
+        const main = p.querySelector('.main'), sub = p.querySelector('.sub');
+        rows += Math.round(main.offsetHeight / lh);
+        if (/[\u3400-\u9fff]/.test(main.textContent) && main.offsetHeight > lh * 1.1) bad.push('中文折行: ' + main.textContent.slice(0, 12));
+        if (sub.offsetHeight > parseFloat(getComputedStyle(sub).lineHeight) * 1.1 || sub.scrollWidth > lyr.clientWidth + 1) bad.push('对照折行或太宽: ' + sub.textContent.slice(0, 20));
       });
+      if (rows > 4) bad.push('唱的那句有 ' + rows + ' 行');
     } else {
       // 每页 2–4 行（折成两行的长句算两行）
       let rows = 0;
       lyr.querySelectorAll('p').forEach(p => { rows += Math.round(p.offsetHeight / lh); });
       if (rows < 2 || rows > 4) bad.push('歌词有 ' + rows + ' 行');
     }
-    // 上下的衔接字：只在同一段里才有，而且就是相邻那一页挨着的那一句；上面的不碰十字架，下面的不碰页脚
+    // 下方的衔接字：只在同一段里才有，而且就是下一页唱的第一句（不带对照）；上面没有衔接字。
+    // 第一句不碰十字架，衔接字不碰页脚
     const stage = document.querySelector('#stage').getBoundingClientRect(), k = stage.height / 900, i = Deck.cur;
     const same = j => { const o = Deck.slides[j]; return o && o.type === 'lyrics' && o.song === cur.song && o.verse === cur.verse ? o.node.querySelectorAll('.lyr p') : null; };
-    const before = same(i - 1), after = same(i + 1);
-    const up = lyr.querySelector('.near.up'), down = lyr.querySelector('.near.down');
-    if (up.textContent !== (before ? before[before.length - 1].textContent : '')) bad.push('上方的衔接字不对: ' + up.textContent);
-    if (down.textContent !== (after ? after[0].textContent : '')) bad.push('下方的衔接字不对: ' + down.textContent);
-    if (up.textContent && (up.getBoundingClientRect().top - stage.top) / k < 134) bad.push('上方的衔接字碰到十字架');
+    const after = same(i + 1), down = lyr.querySelector('.near.down');
+    const sung = p => (p.querySelector('.main') || p).textContent;
+    if (lyr.querySelectorAll('.near').length !== 1) bad.push('衔接字有 ' + lyr.querySelectorAll('.near').length + ' 行');
+    if (down.textContent !== (after ? sung(after[0]) : '')) bad.push('下方的衔接字不对: ' + down.textContent);
+    if ((lyr.querySelector('p').getBoundingClientRect().top - stage.top) / k < 134) bad.push('第一句碰到十字架');
     if (down.textContent && (down.getBoundingClientRect().bottom - stage.top) / k > 854) bad.push('下方的衔接字碰到页脚');
-    if (up.scrollWidth > lyr.clientWidth || down.scrollWidth > lyr.clientWidth) bad.push('衔接字太宽');
+    if (down.scrollWidth > lyr.clientWidth) bad.push('衔接字太宽');
   }
   return bad;
 };
@@ -108,6 +125,27 @@ const overflow = () => {
     args: process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : [] });
   let failed = 0;
   const fail = m => { failed++; console.log('  ✗ ' + m); };
+
+  // 歌词数据：英文标题的歌每一句都是 [唱的那句, 对照]；一首歌要么句句有对照，要么一句也没有；
+  // 英文歌的同一句，翻译处处一样
+  if (args[0] !== 'shot') {
+    const window = {};
+    eval(fs.readFileSync(path.join(ROOT, 'js/content.js'), 'utf8'));
+    const latin = s => /^[\x00-\u024f\u2000-\u206f]*$/.test(s), seen = {};
+    let pairs = 0;
+    window.CAROLS.songs.forEach(song => {
+      const name = song.title.join(' '), lines = song.verses.flat().flatMap(pg => pg.refrain || pg);
+      const n = lines.filter(Array.isArray).length;
+      if (n && n !== lines.length) fail(name + '：' + (lines.length - n) + ' 句没有对照');
+      if (song.title.every(latin) && n !== lines.length) fail(name + '：英文歌没有中文翻译');
+      lines.filter(Array.isArray).forEach(([a, b]) => {
+        if (!a || !b) fail(name + '：有一句对照是空的');
+        if (latin(a)) { if (seen[a] != null && seen[a] !== b) fail('同一句翻译不一样：' + a); seen[a] = b; }
+        pairs++;
+      });
+    });
+    console.log('歌词数据：' + pairs + ' 句带对照');
+  }
 
   if (args[0] === 'shot') {
     const fxAt = args.indexOf('--fx'), fx = fxAt > 0 ? args[fxAt + 1] : 'mix';
@@ -190,7 +228,7 @@ const overflow = () => {
     console.log('私有版：' + secret.length + ' 项真实信息都换上了，翻页、刷新后还在；公开版里一项也没有');
   }
 
-  // 每首歌：标题页 + 三种歌词页（只有下方衔接字的、上下都有或最满的、副歌或最后一页），大小两种窗口各截一遍
+  // 每首歌：标题页 + 三种歌词页（第一页、后面最满的一页、副歌或最后一页），大小两种窗口各截一遍
   for (const size of [{ width: 1600, height: 900 }, { width: 1024, height: 768 }]) {
     const tag = size.width === 1600 ? '' : '-' + size.width;
     const { page, errors } = await open(browser, size, '');
@@ -201,9 +239,9 @@ const overflow = () => {
         const job = { n: s.song + 1, intro: i };
         let rows = 0;
         for (let k = i + 1; k < Deck.slides.length && Deck.slides[k].type === 'lyrics'; k++) {
-          const o = Deck.slides[k], n = o.node.querySelectorAll('.lyr p').length + (o.up ? 1 : 0) + (o.down ? 1 : 0);
+          const o = Deck.slides[k], n = o.node.querySelectorAll('.lyr p').length + (o.down ? 1 : 0);
           if (job.first == null) job.first = k;
-          if (o.up && n > rows) { rows = n; job.full = k; }
+          if (k > job.first && n > rows) { rows = n; job.full = k; }
           if (o.refrain && job.refrain == null) job.refrain = k;
           job.last = k;
         }
