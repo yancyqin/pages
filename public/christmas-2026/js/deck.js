@@ -14,12 +14,14 @@
 
   /* 每种页面上十字架的位置（舞台坐标 1600 x 900）、高度、亮度；calm = 1 是歌词页，特效最轻 */
   var SCENES = {
-    cover:   { x: 800,  y: 356, h: 420, glow: 1.0,  calm: 0 },
-    program: { x: 800,  y: 505, h: 330, glow: 0.72, calm: 0.45 },
-    intro:   { x: 1175, y: 425, h: 500, glow: 1.0,  calm: 0 },
-    lyrics:  { x: 800,  y: 82,  h: 90,  glow: 0.8,  calm: 1 },
-    ending:  { x: 800,  y: 340, h: 430, glow: 1.12, calm: 0 }
+    cover:   { x: 800,  y: 356, h: 420, glow: 1.0,  calm: 0,    hush: 0.55 },
+    program: { x: 800,  y: 505, h: 330, glow: 0.72, calm: 0.45, hush: 0.7 },
+    intro:   { x: 1175, y: 425, h: 500, glow: 1.0,  calm: 0,    hush: 0.55 },
+    lyrics:  { x: 800,  y: 82,  h: 90,  glow: 0.8,  calm: 1,    hush: 1 },
+    ending:  { x: 800,  y: 340, h: 430, glow: 1.12, calm: 0,    hush: 0 }
   };
+  /* 每种页面里要保护的文字：粒子在这一块里变少变暗（程度是上面的 hush），四周照常 */
+  var WORDS = { cover: ".cv-info p", program: ".pg-col li, .pg-emcee", intro: "h1, p", lyrics: ".lyr p" };
   var LEVELS = [{ v: 1, name: "标准" }, { v: 0.5, name: "轻" }, { v: 0, name: "关" }];
 
   /* 背景图的不透明度：标题页看得清，歌词页压得很淡 */
@@ -204,6 +206,20 @@
     if (widest > max) h.style.fontSize = Math.floor(size * max / widest) + "px";
   }
 
+  /* 这一页的文字占了哪一块（舞台坐标，中心和半宽半高）。量一次就记住：窗口缩放不影响舞台坐标 */
+  function wordsBox(s) {
+    if (s.box !== undefined || !WORDS[s.type]) return s.box;
+    var st = stage.getBoundingClientRect(), z = st.width / W, l = 1e9, r = -1e9, t = 1e9, b = -1e9, range = document.createRange();
+    s.node.querySelectorAll(WORDS[s.type]).forEach(function (e) {
+      range.selectNodeContents(e);
+      var q = range.getBoundingClientRect();
+      if (!q.width || !z) return;
+      l = Math.min(l, q.left); r = Math.max(r, q.right); t = Math.min(t, q.top); b = Math.max(b, q.bottom);
+    });
+    if (r < l) return null;
+    return (s.box = { x: ((l + r) / 2 - st.left) / z, y: ((t + b) / 2 - st.top) / z, w: (r - l) / 2 / z, h: (b - t) / 2 / z });
+  }
+
   /* ---------- 翻页 ---------- */
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
@@ -216,7 +232,7 @@
     s.node.removeAttribute("aria-hidden");
     var sc = SCENES[s.type];
     var asleep = performance.now() - last > 500;                    // 画面循环没在跑（比如页面在后台）：直接画到位
-    FX.scene(sc, first || asleep);
+    FX.scene(sc, first || asleep, wordsBox(s));
     if (!first && !asleep) FX.pulse(s.type === "lyrics" ? 0.05 : s.type === "ending" ? 0.45 : 0.2);
     FX.setMode(lock >= 0 ? lock : s.fx, first || asleep);
     setArt(s.art, s.type);
@@ -391,7 +407,7 @@
   Deck.start = function () {
     var data = window.CAROLS;
     stage = $("#stage");
-    var glOk = FX.init($("#fx"));
+    var glOk = FX.init($("#fx"), $("#fx-front"));
     if (!glOk) {                                                    // 没有 WebGL：静态红底 + 一个 CSS 十字架
       document.documentElement.classList.add("no-gl");
       cssCross = el("div", "css-cross");

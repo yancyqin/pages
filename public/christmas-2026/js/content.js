@@ -366,25 +366,25 @@ window.CAROLS = {
       "verses": [
         [
           [["Angels we have heard on high", "我们听见天使在高天"],
-           ["Sweetly singing o'er the plains,", "在原野上甜美地歌唱"],
+           ["Sweetly singing o'er the plains", "在原野上甜美地歌唱"],
            ["And the mountains in reply", "群山也来回应"],
-           ["Echo back their joyous strains.", "回荡着欢乐的歌声"]],
+           ["Echoing their joyous strains", "回荡着欢乐的歌声"]],
           { "refrain": [["Glo~~~ria, in Ex-cel-sis De~o", "在至高之处荣耀归与神"],
                         ["Glo~~~ria, in Ex-cel-sis D~e~o", "在至高之处荣耀归与神"]] }
         ],
         [
           [["Shepherds, why this jubilee?", "牧羊人哪，为何这样欢庆？"],
            ["Why your joyous strains prolong?", "为何欢歌唱个不停？"],
-           ["Say what may the tidings be,", "请说说是什么好消息"],
-           ["Which inspire your heav'nly song?", "让你们唱出天上的歌？"]],
+           ["What the gladsome tidings be", "是什么大喜的信息"],
+           ["Which inspire your heavenly song?", "让你们唱出天上的歌？"]],
           { "refrain": [["Glo~~~ria, in Ex-cel-sis De~o", "在至高之处荣耀归与神"],
                         ["Glo~~~ria, in Ex-cel-sis D~e~o", "在至高之处荣耀归与神"]] }
         ],
         [
           [["Come to Bethlehem and see", "来到伯利恒，来看"],
-           ["Him whose birth the angels sing;", "天使歌颂祂降生的那一位"],
-           ["Come adore, on bended knee,", "来吧，屈膝敬拜"],
-           ["Christ, the Lord, the newborn King.", "基督我主，新生的君王"]],
+           ["Him whose birth the angels sing,", "天使歌颂祂降生的那一位"],
+           ["Come, adore on bended knee,", "来吧，屈膝敬拜"],
+           ["Christ the Lord, the newborn King.", "基督我主，新生的君王"]],
           { "refrain": [["Glo~~~ria, in Ex-cel-sis De~o", "在至高之处荣耀归与神"],
                         ["Glo~~~ria, in Ex-cel-sis D~e~o", "在至高之处荣耀归与神"]] }
         ],

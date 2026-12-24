@@ -1,6 +1,7 @@
 // 圣诞佳音（public/christmas-2026/）的检查：每一页都能翻到、没有报错、文字不出框；歌词每页 2–4 行，
 // 下方的衔接字和下一页对得上；英文歌每一句都有中文翻译，同一句的翻译处处一样；
-// 公开版只显示示例信息，钥匙不对也一样。截图在 tests/out/christmas-2026/。
+// 公开版只显示示例信息，钥匙不对也一样；三种特效的两层画布都在画、没有 WebGL 错误，文字前面那层不挡点击。
+// 截图在 tests/out/christmas-2026/。各部分同时跑，最多五个页面一起开。
 // 用 Chrome 直接打开 index.html（file://），和双击打开一样。
 //
 //   node tests/christmas-2026.cjs                         全部检查 + 每首歌截标题页和几页歌词
@@ -174,7 +175,8 @@ const overflow = () => {
     return;
   }
 
-  for (const size of [{ width: 1600, height: 900 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }]) {
+  const parts = [];                                                 // 每一部分各开各的页面，互不影响
+  for (const size of [{ width: 1600, height: 900 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }]) parts.push(async () => {
     const { page, errors } = await open(browser, size, '');
     const n = await page.evaluate(() => Deck.slides.length);
     const gl = await page.evaluate(() => FX.ok);
@@ -194,9 +196,38 @@ const overflow = () => {
     if (shown !== 1) fail('同时显示了 ' + shown + ' 页');
     errors.forEach(e => fail(e));
     await page.close();
-  }
+  });
+
+  // 特效：三种风格在标题页和歌词页上，文字后面、前面两层都画出了东西；特效关掉时前面那层是空的；前面那层不挡点击
+  parts.push(async () => {
+    const { page, errors } = await open(browser, { width: 1600, height: 900 }, '');
+    if (await page.evaluate(() => FX.layers()) !== 2) fail('特效：文字前面那层画布没有启动');
+    const ink = () => {                                             // 画一帧，马上数前面那层有多少个像素有东西
+      Deck.manual(16, 240);
+      const g = document.querySelector('#fx-front').getContext('webgl'), w = g.drawingBufferWidth, h = g.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+      g.readPixels(0, 0, w, h, g.RGBA, g.UNSIGNED_BYTE, px);
+      let n = 0;
+      for (let i = 3; i < px.length; i += 4) if (px[i] > 24) n++;
+      return { n, err: [...document.querySelectorAll('#fx, #fx-front')].map(c => c.getContext('webgl').getError()).join() };
+    };
+    for (const m of [0, 1, 2]) for (const at of [2, 3]) {
+      await page.evaluate(([m, at]) => { Deck.go(at); Deck.setStyle(m, true); }, [m, at]);
+      const r = await page.evaluate(ink), name = await page.evaluate(m => FX.MODES[m].name, m);
+      if (r.n < 1500) fail('特效：' + name + ' 第 ' + (at + 1) + ' 页，文字前面几乎没有粒子（' + r.n + ' 个像素）');
+      if (r.err !== '0,0') fail('特效：' + name + ' 有 WebGL 错误 ' + r.err);
+    }
+    await page.evaluate(() => Deck.setLevel(2, true));
+    if ((await page.evaluate(ink)).n) fail('特效：关掉以后，文字前面还有粒子');
+    await page.evaluate(() => { Deck.setLevel(0, true); Deck.setStyle(-1, true); Deck.go(1); });
+    await page.locator('.t-program .pg-col button').nth(4).click();
+    if (await page.evaluate(() => Deck.slides[Deck.cur].song) !== 4) fail('特效：点节目单没有跳到那首歌');
+    errors.forEach(e => fail(e));
+    await page.close();
+    console.log('特效：三种风格的两层都在画，关得掉，不挡点击');
+  });
 
   // 公开版：显示的都是示例；钥匙不对或缺字时也一样；翻页后地址里没有钥匙
+  parts.push(async () => {
   for (const hash of ['', '#k=AAAAAAAAAAAAAAAAAAAAAA', '#3&k=short']) {
     const { page, errors } = await open(browser, { width: 1600, height: 900 }, '', hash);
     const shown = await page.evaluate(shownInfo);
@@ -207,9 +238,10 @@ const overflow = () => {
     await page.close();
   }
   console.log('公开版：只显示示例信息');
+  });
 
   // 私有版：用仓库外面的私有信息和钥匙检查
-  if (process.env.CAROLS_PRIVATE) {
+  if (process.env.CAROLS_PRIVATE) parts.push(async () => {
     const file = path.resolve(process.env.CAROLS_PRIVATE), overlay = JSON.parse(fs.readFileSync(file, 'utf8'));
     const key = fs.readFileSync(file.replace(/\.json$/, '') + '.key', 'utf8').trim();
     const want = JSON.stringify(expectedInfo(overlay));
@@ -237,10 +269,10 @@ const overflow = () => {
     secret.forEach(t => { if (text.includes(t) || files.includes(t)) fail('公开版里出现了一项真实信息（' + t.length + ' 个字符）'); });
     await pub.page.close();
     console.log('私有版：' + secret.length + ' 项真实信息都换上了，翻页、刷新后还在；公开版里一项也没有');
-  }
+  });
 
   // 每首歌：标题页 + 三种歌词页（第一页、后面最满的一页、副歌或最后一页），大小两种窗口各截一遍
-  for (const size of [{ width: 1600, height: 900 }, { width: 1024, height: 768 }]) {
+  for (const size of [{ width: 1600, height: 900 }, { width: 1024, height: 768 }]) for (const half of [0, 1]) parts.unshift(async () => {   // 单数、双数的歌分开，最慢的先跑
     const tag = size.width === 1600 ? '' : '-' + size.width;
     const { page, errors } = await open(browser, size, '');
     const jobs = await page.evaluate(() => {
@@ -260,7 +292,7 @@ const overflow = () => {
       });
       return out;
     });
-    for (const j of jobs) {
+    for (const j of jobs.filter(j => j.n % 2 === half)) {
       for (const [kind, at] of [['intro', j.intro], ['first', j.first], ['full', j.full], ['refrain', j.refrain != null ? j.refrain : j.last]]) {
         if (at == null || (tag && kind === 'intro')) continue;
         await page.evaluate(k => Deck.go(k), at);
@@ -268,14 +300,15 @@ const overflow = () => {
         await page.screenshot({ path: path.join(OUT, 'song' + j.n + '-' + kind + tag + '.png') });
       }
     }
-    for (const [name, at] of tag ? [] : [['cover', 0], ['program', 1], ['ending', -1]]) {
+    for (const [name, at] of tag || half ? [] : [['cover', 0], ['program', 1], ['ending', -1]]) {
       await page.evaluate(k => Deck.go(k < 0 ? Deck.slides.length - 1 : k), at);
       await page.waitForTimeout(2200);
       await page.screenshot({ path: path.join(OUT, name + '.png') });
     }
     errors.forEach(e => fail(e));
     await page.close();
-  }
+  });
+  await Promise.all([0, 1, 2, 3, 4].map(async () => { while (parts.length) await parts.shift()(); }));
   await browser.close();
   console.log(failed ? failed + ' 处问题' : '全部通过，截图在 ' + OUT);
   process.exit(failed ? 1 : 0);

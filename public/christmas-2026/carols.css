@@ -19,8 +19,9 @@ body.idle { cursor: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 p, h1, h2, ol { margin: 0; padding: 0; }
 
-#fx { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-.no-gl #fx { display: none; }
+#fx, #fx-front { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#fx-front { pointer-events: none; }        /* 在文字前面，点击要穿过去 */
+.no-gl #fx, .no-gl #fx-front { display: none; }
 .no-gl body { background: radial-gradient(ellipse 75% 85% at 50% 48%, #9a0c14 0%, #5c060c 48%, #1c0204 100%); }
 #viewport { position: fixed; inset: 0; overflow: hidden; -webkit-user-select: none; user-select: none; }
 #stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; }
